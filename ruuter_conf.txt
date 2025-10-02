@@ -1,0 +1,5085 @@
+#config-version=FGT40F-6.0.6-FW-build0272-191025:opmode=0:vdom=0:user=admin
+#conf_file_ver=156018982030821
+#buildno=6478
+#global_vdom=1
+config system global
+    set alias "FGT40FTK20097508"
+    set hostname "FGT40FTK20097508"
+    set switch-controller enable
+    set timezone 04
+end
+config system accprofile
+    edit "prof_admin"
+        set secfabgrp read-write
+        set ftviewgrp read-write
+        set authgrp read-write
+        set sysgrp read-write
+        set netgrp read-write
+        set loggrp read-write
+        set fwgrp read-write
+        set vpngrp read-write
+        set utmgrp read-write
+        set wifi read-write
+    next
+end
+config system np6xlite
+    edit "np6xlite_0"
+    next
+end
+config system interface
+    edit "wan"
+        set vdom "root"
+        set ip 192.168.30.193 255.255.255.0
+        set allowaccess ping https ssh http
+        set type physical
+        set role wan
+        set snmp-index 1
+    next
+    edit "modem"
+        set vdom "root"
+        set mode pppoe
+        set type physical
+        set snmp-index 2
+    next
+    edit "ssl.root"
+        set vdom "root"
+        set type tunnel
+        set alias "SSL VPN interface"
+        set snmp-index 3
+    next
+    edit "lan"
+        set vdom "root"
+        set ip 192.168.1.99 255.255.255.0
+        set allowaccess ping https ssh http fgfm capwap
+        set type hard-switch
+        set stp enable
+        set role lan
+        set snmp-index 4
+    next
+    edit "fortilink"
+        set vdom "root"
+        set fortilink enable
+        set ip 169.254.1.1 255.255.255.0
+        set allowaccess ping capwap
+        set type hard-switch
+        set snmp-index 5
+    next
+    edit "VLAN1"
+        set vdom "root"
+        set ip 172.19.1.1 255.255.255.240
+        set allowaccess ping https ssh http
+        set alias "VLAN1"
+        set device-identification enable
+        set role lan
+        set snmp-index 6
+        set interface "lan"
+        set vlanid 1
+    next
+    edit "VLAN10"
+        set vdom "root"
+        set ip 172.19.10.1 255.255.255.240
+        set allowaccess ping https ssh http
+        set alias "VLAN10"
+        set device-identification enable
+        set role lan
+        set snmp-index 7
+        set interface "lan"
+        set vlanid 10
+    next
+    edit "VLAN30"
+        set vdom "root"
+        set ip 172.19.30.1 255.255.255.240
+        set allowaccess ping https ssh http
+        set alias "VLAN30"
+        set device-identification enable
+        set role lan
+        set snmp-index 8
+        set interface "lan"
+        set vlanid 30
+    next
+    edit "VLAN100"
+        set vdom "root"
+        set ip 172.19.100.1 255.255.255.240
+        set allowaccess ping https ssh http
+        set alias "VLAN100"
+        set device-identification enable
+        set role lan
+        set snmp-index 9
+        set interface "lan"
+        set vlanid 100
+    next
+    edit "VLAN200"
+        set vdom "root"
+        set ip 172.19.200.1 255.255.255.240
+        set allowaccess ping https ssh http
+        set alias "VLAN200"
+        set device-identification enable
+        set role lan
+        set snmp-index 10
+        set interface "lan"
+        set vlanid 200
+    next
+end
+config system physical-switch
+    edit "sw0"
+        set age-val 0
+    next
+end
+config system virtual-switch
+    edit "lan"
+        set physical-switch "sw0"
+        config port
+            edit "lan1"
+            next
+            edit "lan2"
+            next
+            edit "lan3"
+            next
+        end
+    next
+    edit "fortilink"
+        set physical-switch "sw0"
+        config port
+            edit "a"
+            next
+        end
+    next
+end
+config system custom-language
+    edit "en"
+        set filename "en"
+    next
+    edit "fr"
+        set filename "fr"
+    next
+    edit "sp"
+        set filename "sp"
+    next
+    edit "pg"
+        set filename "pg"
+    next
+    edit "x-sjis"
+        set filename "x-sjis"
+    next
+    edit "big5"
+        set filename "big5"
+    next
+    edit "GB2312"
+        set filename "GB2312"
+    next
+    edit "euc-kr"
+        set filename "euc-kr"
+    next
+end
+config system admin
+    edit "admin"
+        set accprofile "super_admin"
+        set vdom "root"
+        config gui-dashboard
+            edit 1
+                set name "Main"
+                config widget
+                    edit 1
+                        set x-pos 1
+                        set y-pos 1
+                        set width 1
+                        set height 1
+                    next
+                    edit 2
+                        set type licinfo
+                        set x-pos 2
+                        set y-pos 1
+                        set width 1
+                        set height 1
+                    next
+                    edit 3
+                        set type forticloud
+                        set x-pos 3
+                        set y-pos 1
+                        set width 1
+                        set height 1
+                    next
+                    edit 4
+                        set type security-fabric
+                        set x-pos 4
+                        set y-pos 1
+                        set width 1
+                        set height 1
+                    next
+                    edit 5
+                        set type security-fabric-ranking
+                        set x-pos 5
+                        set y-pos 1
+                        set width 1
+                        set height 1
+                    next
+                    edit 6
+                        set type admins
+                        set x-pos 6
+                        set y-pos 1
+                        set width 1
+                        set height 1
+                    next
+                    edit 7
+                        set type cpu-usage
+                        set x-pos 7
+                        set y-pos 1
+                        set width 2
+                        set height 1
+                    next
+                    edit 8
+                        set type memory-usage
+                        set x-pos 8
+                        set y-pos 1
+                        set width 2
+                        set height 1
+                    next
+                    edit 9
+                        set type sessions
+                        set x-pos 9
+                        set y-pos 1
+                        set width 2
+                        set height 1
+                    next
+                end
+            next
+        end
+    next
+end
+config system ha
+    set override disable
+end
+config system dns
+    set primary 208.91.112.53
+    set secondary 208.91.112.52
+end
+config system replacemsg-image
+    edit "logo_fnet"
+        set image-type gif
+        set image-base64 ''
+    next
+    edit "logo_fguard_wf"
+        set image-type gif
+        set image-base64 ''
+    next
+    edit "logo_fw_auth"
+        set image-base64 ''
+    next
+    edit "logo_v2_fnet"
+        set image-base64 ''
+    next
+    edit "logo_v2_fguard_wf"
+        set image-base64 ''
+    next
+    edit "logo_v2_fguard_app"
+        set image-base64 ''
+    next
+end
+config system replacemsg mail "email-av-fail"
+end
+config system replacemsg mail "email-block"
+end
+config system replacemsg mail "email-dlp-subject"
+end
+config system replacemsg mail "email-dlp-ban"
+end
+config system replacemsg mail "email-filesize"
+end
+config system replacemsg mail "partial"
+end
+config system replacemsg mail "smtp-block"
+end
+config system replacemsg mail "smtp-filesize"
+end
+config system replacemsg mail "email-decompress-limit"
+end
+config system replacemsg mail "smtp-decompress-limit"
+end
+config system replacemsg http "bannedword"
+end
+config system replacemsg http "url-block"
+end
+config system replacemsg http "urlfilter-err"
+end
+config system replacemsg http "infcache-block"
+end
+config system replacemsg http "http-block"
+end
+config system replacemsg http "http-filesize"
+end
+config system replacemsg http "http-dlp-ban"
+end
+config system replacemsg http "http-archive-block"
+end
+config system replacemsg http "http-contenttypeblock"
+end
+config system replacemsg http "https-invalid-cert-block"
+end
+config system replacemsg http "http-client-block"
+end
+config system replacemsg http "http-client-filesize"
+end
+config system replacemsg http "http-client-bannedword"
+end
+config system replacemsg http "http-post-block"
+end
+config system replacemsg http "http-client-archive-block"
+end
+config system replacemsg http "switching-protocols-block"
+end
+config system replacemsg webproxy "deny"
+end
+config system replacemsg webproxy "user-limit"
+end
+config system replacemsg webproxy "auth-challenge"
+end
+config system replacemsg webproxy "auth-login-fail"
+end
+config system replacemsg webproxy "auth-group-info-fail"
+end
+config system replacemsg webproxy "http-err"
+end
+config system replacemsg webproxy "auth-ip-blackout"
+end
+config system replacemsg ftp "ftp-av-fail"
+end
+config system replacemsg ftp "ftp-dl-blocked"
+end
+config system replacemsg ftp "ftp-dl-filesize"
+end
+config system replacemsg ftp "ftp-dl-dlp-ban"
+end
+config system replacemsg ftp "ftp-explicit-banner"
+end
+config system replacemsg ftp "ftp-dl-archive-block"
+end
+config system replacemsg nntp "nntp-av-fail"
+end
+config system replacemsg nntp "nntp-dl-blocked"
+end
+config system replacemsg nntp "nntp-dl-filesize"
+end
+config system replacemsg nntp "nntp-dlp-subject"
+end
+config system replacemsg nntp "nntp-dlp-ban"
+end
+config system replacemsg nntp "email-decompress-limit"
+end
+config system replacemsg fortiguard-wf "ftgd-block"
+end
+config system replacemsg fortiguard-wf "http-err"
+end
+config system replacemsg fortiguard-wf "ftgd-ovrd"
+end
+config system replacemsg fortiguard-wf "ftgd-quota"
+end
+config system replacemsg fortiguard-wf "ftgd-warning"
+end
+config system replacemsg spam "ipblocklist"
+end
+config system replacemsg spam "smtp-spam-dnsbl"
+end
+config system replacemsg spam "smtp-spam-feip"
+end
+config system replacemsg spam "smtp-spam-helo"
+end
+config system replacemsg spam "smtp-spam-emailblack"
+end
+config system replacemsg spam "smtp-spam-mimeheader"
+end
+config system replacemsg spam "reversedns"
+end
+config system replacemsg spam "smtp-spam-bannedword"
+end
+config system replacemsg spam "smtp-spam-ase"
+end
+config system replacemsg spam "submit"
+end
+config system replacemsg alertmail "alertmail-virus"
+end
+config system replacemsg alertmail "alertmail-block"
+end
+config system replacemsg alertmail "alertmail-nids-event"
+end
+config system replacemsg alertmail "alertmail-crit-event"
+end
+config system replacemsg alertmail "alertmail-disk-full"
+end
+config system replacemsg admin "pre_admin-disclaimer-text"
+end
+config system replacemsg admin "post_admin-disclaimer-text"
+end
+config system replacemsg auth "auth-disclaimer-page-1"
+end
+config system replacemsg auth "auth-disclaimer-page-2"
+end
+config system replacemsg auth "auth-disclaimer-page-3"
+end
+config system replacemsg auth "auth-reject-page"
+end
+config system replacemsg auth "auth-login-page"
+end
+config system replacemsg auth "auth-login-failed-page"
+end
+config system replacemsg auth "auth-token-login-page"
+end
+config system replacemsg auth "auth-token-login-failed-page"
+end
+config system replacemsg auth "auth-success-msg"
+end
+config system replacemsg auth "auth-challenge-page"
+end
+config system replacemsg auth "auth-keepalive-page"
+end
+config system replacemsg auth "auth-portal-page"
+end
+config system replacemsg auth "auth-password-page"
+end
+config system replacemsg auth "auth-fortitoken-page"
+end
+config system replacemsg auth "auth-next-fortitoken-page"
+end
+config system replacemsg auth "auth-email-token-page"
+end
+config system replacemsg auth "auth-sms-token-page"
+end
+config system replacemsg auth "auth-email-harvesting-page"
+end
+config system replacemsg auth "auth-email-failed-page"
+end
+config system replacemsg auth "auth-cert-passwd-page"
+end
+config system replacemsg auth "auth-guest-print-page"
+end
+config system replacemsg auth "auth-guest-email-page"
+end
+config system replacemsg auth "auth-success-page"
+end
+config system replacemsg auth "auth-block-notification-page"
+end
+config system replacemsg auth "auth-quarantine-page"
+end
+config system replacemsg auth "auth-qtn-reject-page"
+end
+config system replacemsg sslvpn "sslvpn-login"
+end
+config system replacemsg sslvpn "sslvpn-header"
+end
+config system replacemsg sslvpn "sslvpn-limit"
+end
+config system replacemsg sslvpn "hostcheck-error"
+end
+config system replacemsg ec "endpt-download-portal"
+end
+config system replacemsg ec "endpt-download-portal-mac"
+end
+config system replacemsg ec "endpt-download-portal-linux"
+end
+config system replacemsg ec "endpt-download-portal-ios"
+end
+config system replacemsg ec "endpt-download-portal-aos"
+end
+config system replacemsg ec "endpt-download-portal-other"
+end
+config system replacemsg ec "endpt-warning-portal"
+end
+config system replacemsg ec "endpt-warning-portal-mac"
+end
+config system replacemsg ec "endpt-warning-portal-linux"
+end
+config system replacemsg ec "endpt-remedy-inst"
+end
+config system replacemsg ec "endpt-remedy-reg"
+end
+config system replacemsg ec "endpt-remedy-ftcl-autofix"
+end
+config system replacemsg ec "endpt-remedy-av-3rdp"
+end
+config system replacemsg ec "endpt-remedy-ver"
+end
+config system replacemsg ec "endpt-remedy-os-ver"
+end
+config system replacemsg ec "endpt-remedy-vuln"
+end
+config system replacemsg ec "endpt-remedy-sig-ids"
+end
+config system replacemsg ec "endpt-remedy-ems-online"
+end
+config system replacemsg ec "endpt-ftcl-incompat"
+end
+config system replacemsg ec "endpt-download-ftcl"
+end
+config system replacemsg ec "endpt-quarantine-portal"
+end
+config system replacemsg device-detection-portal "device-detection-failure"
+end
+config system replacemsg nac-quar "nac-quar-virus"
+end
+config system replacemsg nac-quar "nac-quar-dos"
+end
+config system replacemsg nac-quar "nac-quar-ips"
+end
+config system replacemsg nac-quar "nac-quar-dlp"
+end
+config system replacemsg nac-quar "nac-quar-admin"
+end
+config system replacemsg nac-quar "nac-quar-app"
+end
+config system replacemsg traffic-quota "per-ip-shaper-block"
+end
+config system replacemsg utm "virus-html"
+end
+config system replacemsg utm "client-virus-html"
+end
+config system replacemsg utm "virus-text"
+end
+config system replacemsg utm "dlp-html"
+end
+config system replacemsg utm "dlp-text"
+end
+config system replacemsg utm "appblk-html"
+end
+config system replacemsg utm "ipsblk-html"
+end
+config system replacemsg utm "ipsfail-html"
+end
+config system replacemsg utm "exe-text"
+end
+config system replacemsg utm "waf-html"
+end
+config system replacemsg utm "outbreak-prevention-html"
+end
+config system replacemsg utm "outbreak-prevention-text"
+end
+config system replacemsg icap "icap-req-resp"
+end
+config system snmp sysinfo
+end
+config system central-management
+    set type fortiguard
+end
+config user device-category
+    edit "android-phone"
+    next
+    edit "android-tablet"
+    next
+    edit "blackberry-phone"
+    next
+    edit "blackberry-playbook"
+    next
+    edit "forticam"
+    next
+    edit "fortifone"
+    next
+    edit "fortinet"
+    next
+    edit "gaming-console"
+    next
+    edit "ip-phone"
+    next
+    edit "ipad"
+    next
+    edit "iphone"
+    next
+    edit "linux-pc"
+    next
+    edit "mac"
+    next
+    edit "media-streaming"
+    next
+    edit "printer"
+    next
+    edit "router-nat-device"
+    next
+    edit "windows-pc"
+    next
+    edit "windows-phone"
+    next
+    edit "windows-tablet"
+    next
+    edit "other-network-device"
+    next
+    edit "collected-emails"
+    next
+    edit "amazon-device"
+    next
+    edit "android-device"
+    next
+    edit "blackberry-device"
+    next
+    edit "fortinet-device"
+    next
+    edit "ios-device"
+    next
+    edit "windows-device"
+    next
+    edit "all"
+    next
+end
+config system cluster-sync
+end
+config system fortiguard
+    set service-account-id "itsysteemid@hkhk.edu.ee"
+    set sdns-server-ip "208.91.112.220" 
+end
+config ips global
+end
+config log fortiguard setting
+    set status enable
+end
+config system email-server
+    set server "notification.fortinet.net"
+    set port 465
+    set security smtps
+end
+config system session-helper
+    edit 1
+        set name pptp
+        set protocol 6
+        set port 1723
+    next
+    edit 2
+        set name h323
+        set protocol 6
+        set port 1720
+    next
+    edit 3
+        set name ras
+        set protocol 17
+        set port 1719
+    next
+    edit 4
+        set name tns
+        set protocol 6
+        set port 1521
+    next
+    edit 5
+        set name tftp
+        set protocol 17
+        set port 69
+    next
+    edit 6
+        set name rtsp
+        set protocol 6
+        set port 554
+    next
+    edit 7
+        set name rtsp
+        set protocol 6
+        set port 7070
+    next
+    edit 8
+        set name rtsp
+        set protocol 6
+        set port 8554
+    next
+    edit 9
+        set name ftp
+        set protocol 6
+        set port 21
+    next
+    edit 10
+        set name mms
+        set protocol 6
+        set port 1863
+    next
+    edit 11
+        set name pmap
+        set protocol 6
+        set port 111
+    next
+    edit 12
+        set name pmap
+        set protocol 17
+        set port 111
+    next
+    edit 13
+        set name sip
+        set protocol 17
+        set port 5060
+    next
+    edit 14
+        set name dns-udp
+        set protocol 17
+        set port 53
+    next
+    edit 15
+        set name rsh
+        set protocol 6
+        set port 514
+    next
+    edit 16
+        set name rsh
+        set protocol 6
+        set port 512
+    next
+    edit 17
+        set name dcerpc
+        set protocol 6
+        set port 135
+    next
+    edit 18
+        set name dcerpc
+        set protocol 17
+        set port 135
+    next
+    edit 19
+        set name mgcp
+        set protocol 17
+        set port 2427
+    next
+    edit 20
+        set name mgcp
+        set protocol 17
+        set port 2727
+    next
+end
+config system auto-install
+    set auto-install-config enable
+    set auto-install-image enable
+end
+config system ntp
+    set ntpsync enable
+    set server-mode enable
+    set interface "fortilink"
+end
+config system object-tagging
+    edit "default"
+    next
+end
+config system settings
+    set inspection-mode flow
+end
+config system dhcp server
+    edit 1
+        set dns-service default
+        set default-gateway 192.168.1.99
+        set netmask 255.255.255.0
+        set interface "lan"
+        config ip-range
+            edit 1
+                set start-ip 192.168.1.110
+                set end-ip 192.168.1.210
+            next
+        end
+    next
+    edit 2
+        set ntp-service local
+        set default-gateway 169.254.1.1
+        set netmask 255.255.255.0
+        set interface "fortilink"
+        config ip-range
+            edit 1
+                set start-ip 169.254.1.2
+                set end-ip 169.254.1.254
+            next
+        end
+        set vci-match enable
+        set vci-string "FortiSwitch" "FortiExtender"
+    next
+    edit 3
+        set dns-service default
+        set default-gateway 172.19.1.1
+        set netmask 255.255.255.240
+        set interface "VLAN1"
+        config ip-range
+            edit 1
+                set start-ip 172.19.1.2
+                set end-ip 172.19.1.14
+            next
+        end
+        set timezone-option default
+    next
+    edit 4
+        set dns-service default
+        set default-gateway 172.19.10.1
+        set netmask 255.255.255.240
+        set interface "VLAN10"
+        config ip-range
+            edit 1
+                set start-ip 172.19.10.2
+                set end-ip 172.19.10.14
+            next
+        end
+        set timezone-option default
+    next
+    edit 5
+        set dns-service default
+        set default-gateway 172.19.30.1
+        set netmask 255.255.255.240
+        set interface "VLAN30"
+        config ip-range
+            edit 1
+                set start-ip 172.19.30.2
+                set end-ip 172.19.30.14
+            next
+        end
+        set timezone-option default
+    next
+    edit 6
+        set dns-service default
+        set default-gateway 172.19.100.1
+        set netmask 255.255.255.240
+        set interface "VLAN100"
+        config ip-range
+            edit 1
+                set start-ip 172.19.100.2
+                set end-ip 172.19.100.14
+            next
+        end
+        set timezone-option default
+    next
+    edit 7
+        set dns-service default
+        set default-gateway 172.19.200.1
+        set netmask 255.255.255.240
+        set interface "VLAN200"
+        config ip-range
+            edit 1
+                set start-ip 172.19.200.2
+                set end-ip 172.19.200.14
+            next
+        end
+        set timezone-option default
+    next
+end
+config firewall address
+    edit "none"
+        set uuid aaab2366-8981-51f0-fbbd-6b67c8ceb89f
+        set subnet 0.0.0.0 255.255.255.255
+    next
+    edit "all"
+        set uuid ab8e1aa4-8981-51f0-fd2c-a721c154229f
+    next
+    edit "FIREWALL_AUTH_PORTAL_ADDRESS"
+        set uuid ab8e2350-8981-51f0-5bbf-c277ae0eea47
+        set visibility disable
+    next
+    edit "SSLVPN_TUNNEL_ADDR1"
+        set uuid ab900152-8981-51f0-855e-ad26e0a2673d
+        set type iprange
+        set associated-interface "ssl.root"
+        set start-ip 10.212.134.200
+        set end-ip 10.212.134.210
+    next
+end
+config firewall multicast-address
+    edit "all"
+        set start-ip 224.0.0.0
+        set end-ip 239.255.255.255
+    next
+    edit "all_hosts"
+        set start-ip 224.0.0.1
+        set end-ip 224.0.0.1
+    next
+    edit "all_routers"
+        set start-ip 224.0.0.2
+        set end-ip 224.0.0.2
+    next
+    edit "Bonjour"
+        set start-ip 224.0.0.251
+        set end-ip 224.0.0.251
+    next
+    edit "EIGRP"
+        set start-ip 224.0.0.10
+        set end-ip 224.0.0.10
+    next
+    edit "OSPF"
+        set start-ip 224.0.0.5
+        set end-ip 224.0.0.6
+    next
+end
+config firewall address6
+    edit "SSLVPN_TUNNEL_IPv6_ADDR1"
+        set uuid ab900e54-8981-51f0-d92a-c3892e9ae8aa
+        set ip6 fdff:ffff::/120
+    next
+    edit "all"
+        set uuid b003cfa2-8981-51f0-b71a-c7628cadb0c1
+    next
+    edit "none"
+        set uuid b003fa72-8981-51f0-5545-0f023fe3e7bb
+        set ip6 ::/128
+    next
+end
+config firewall multicast-address6
+    edit "all"
+        set ip6 ff00::/8
+    next
+end
+config firewall wildcard-fqdn custom
+    edit "adobe"
+        set uuid ab9491c2-8981-51f0-4efb-96545d5eda0d
+        set wildcard-fqdn "*.adobe.com"
+    next
+    edit "Adobe Login"
+        set uuid ab94978a-8981-51f0-0f87-2ccf7e821885
+        set wildcard-fqdn "*.adobelogin.com"
+    next
+    edit "android"
+        set uuid ab949ce4-8981-51f0-0255-63a51e3b6f35
+        set wildcard-fqdn "*.android.com"
+    next
+    edit "apple"
+        set uuid ab94a248-8981-51f0-675e-e9205a63f66e
+        set wildcard-fqdn "*.apple.com"
+    next
+    edit "appstore"
+        set uuid ab94a798-8981-51f0-a104-ee8181b74d4f
+        set wildcard-fqdn "*.appstore.com"
+    next
+    edit "auth.gfx.ms"
+        set uuid ab94ad42-8981-51f0-e773-2ebbe6f993f2
+        set wildcard-fqdn "*.auth.gfx.ms"
+    next
+    edit "citrix"
+        set uuid ab94b2a6-8981-51f0-e528-13898164bffe
+        set wildcard-fqdn "*.citrixonline.com"
+    next
+    edit "dropbox.com"
+        set uuid ab94b80a-8981-51f0-421a-42d7830c57c6
+        set wildcard-fqdn "*.dropbox.com"
+    next
+    edit "eease"
+        set uuid ab94bd64-8981-51f0-37dc-51bd4b19a531
+        set wildcard-fqdn "*.eease.com"
+    next
+    edit "firefox update server"
+        set uuid ab94c2c8-8981-51f0-6522-a82d1238797e
+        set wildcard-fqdn "aus*.mozilla.org"
+    next
+    edit "fortinet"
+        set uuid ab94c836-8981-51f0-82ec-f6bf1022951e
+        set wildcard-fqdn "*.fortinet.com"
+    next
+    edit "googleapis.com"
+        set uuid ab94cdea-8981-51f0-10ac-cdd2605b0e4f
+        set wildcard-fqdn "*.googleapis.com"
+    next
+    edit "google-drive"
+        set uuid ab94d358-8981-51f0-5bbf-36b33e9f403b
+        set wildcard-fqdn "*drive.google.com"
+    next
+    edit "google-play2"
+        set uuid ab94d8d0-8981-51f0-0346-3da4d69a5a2f
+        set wildcard-fqdn "*.ggpht.com"
+    next
+    edit "google-play3"
+        set uuid ab94de3e-8981-51f0-81df-7f7b7e2dbbd0
+        set wildcard-fqdn "*.books.google.com"
+    next
+    edit "Gotomeeting"
+        set uuid ab94e3b6-8981-51f0-c883-cfdfe045719a
+        set wildcard-fqdn "*.gotomeeting.com"
+    next
+    edit "icloud"
+        set uuid ab94eb9a-8981-51f0-20ea-d127ed84db1a
+        set wildcard-fqdn "*.icloud.com"
+    next
+    edit "itunes"
+        set uuid ab94f162-8981-51f0-34ea-aa8392af92aa
+        set wildcard-fqdn "*itunes.apple.com"
+    next
+    edit "microsoft"
+        set uuid ab94f6da-8981-51f0-07ac-d695bbe232da
+        set wildcard-fqdn "*.microsoft.com"
+    next
+    edit "skype"
+        set uuid ab94fc52-8981-51f0-4681-01fe16d05b98
+        set wildcard-fqdn "*.messenger.live.com"
+    next
+    edit "softwareupdate.vmware.com"
+        set uuid ab9501d4-8981-51f0-ccb0-52bae7191fb6
+        set wildcard-fqdn "*.softwareupdate.vmware.com"
+    next
+    edit "verisign"
+        set uuid ab950756-8981-51f0-85cd-07e1fbf9b542
+        set wildcard-fqdn "*.verisign.com"
+    next
+    edit "Windows update 2"
+        set uuid ab950cce-8981-51f0-ee71-62773828ab25
+        set wildcard-fqdn "*.windowsupdate.com"
+    next
+    edit "live.com"
+        set uuid ab951250-8981-51f0-5e43-75549f5d5440
+        set wildcard-fqdn "*.live.com"
+    next
+    edit "google-play"
+        set uuid ab9517dc-8981-51f0-5c88-f8d347867fce
+        set wildcard-fqdn "*play.google.com"
+    next
+    edit "update.microsoft.com"
+        set uuid ab951d68-8981-51f0-26ec-696e56b3a6d9
+        set wildcard-fqdn "*update.microsoft.com"
+    next
+    edit "swscan.apple.com"
+        set uuid ab95233a-8981-51f0-74d0-824568cd58d3
+        set wildcard-fqdn "*swscan.apple.com"
+    next
+    edit "autoupdate.opera.com"
+        set uuid ab9528d0-8981-51f0-6644-9cbb70687625
+        set wildcard-fqdn "*autoupdate.opera.com"
+    next
+end
+config firewall service category
+    edit "General"
+        set comment "General services."
+    next
+    edit "Web Access"
+        set comment "Web access."
+    next
+    edit "File Access"
+        set comment "File access."
+    next
+    edit "Email"
+        set comment "Email services."
+    next
+    edit "Network Services"
+        set comment "Network services."
+    next
+    edit "Authentication"
+        set comment "Authentication service."
+    next
+    edit "Remote Access"
+        set comment "Remote access."
+    next
+    edit "Tunneling"
+        set comment "Tunneling service."
+    next
+    edit "VoIP, Messaging & Other Applications"
+        set comment "VoIP, messaging, and other applications."
+    next
+    edit "Web Proxy"
+        set comment "Explicit web proxy."
+    next
+end
+config firewall service custom
+    edit "ALL"
+        set category "General"
+        set protocol IP
+    next
+    edit "ALL_TCP"
+        set category "General"
+        set tcp-portrange 1-65535
+    next
+    edit "ALL_UDP"
+        set category "General"
+        set udp-portrange 1-65535
+    next
+    edit "ALL_ICMP"
+        set category "General"
+        set protocol ICMP
+        unset icmptype
+    next
+    edit "ALL_ICMP6"
+        set category "General"
+        set protocol ICMP6
+        unset icmptype
+    next
+    edit "GRE"
+        set category "Tunneling"
+        set protocol IP
+        set protocol-number 47
+    next
+    edit "AH"
+        set category "Tunneling"
+        set protocol IP
+        set protocol-number 51
+    next
+    edit "ESP"
+        set category "Tunneling"
+        set protocol IP
+        set protocol-number 50
+    next
+    edit "AOL"
+        set visibility disable
+        set tcp-portrange 5190-5194
+    next
+    edit "BGP"
+        set category "Network Services"
+        set tcp-portrange 179
+    next
+    edit "DHCP"
+        set category "Network Services"
+        set udp-portrange 67-68
+    next
+    edit "DNS"
+        set category "Network Services"
+        set tcp-portrange 53
+        set udp-portrange 53
+    next
+    edit "FINGER"
+        set visibility disable
+        set tcp-portrange 79
+    next
+    edit "FTP"
+        set category "File Access"
+        set tcp-portrange 21
+    next
+    edit "FTP_GET"
+        set category "File Access"
+        set tcp-portrange 21
+    next
+    edit "FTP_PUT"
+        set category "File Access"
+        set tcp-portrange 21
+    next
+    edit "GOPHER"
+        set visibility disable
+        set tcp-portrange 70
+    next
+    edit "H323"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 1720 1503
+        set udp-portrange 1719
+    next
+    edit "HTTP"
+        set category "Web Access"
+        set tcp-portrange 80
+    next
+    edit "HTTPS"
+        set category "Web Access"
+        set tcp-portrange 443
+    next
+    edit "IKE"
+        set category "Tunneling"
+        set udp-portrange 500 4500
+    next
+    edit "IMAP"
+        set category "Email"
+        set tcp-portrange 143
+    next
+    edit "IMAPS"
+        set category "Email"
+        set tcp-portrange 993
+    next
+    edit "Internet-Locator-Service"
+        set visibility disable
+        set tcp-portrange 389
+    next
+    edit "IRC"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 6660-6669
+    next
+    edit "L2TP"
+        set category "Tunneling"
+        set tcp-portrange 1701
+        set udp-portrange 1701
+    next
+    edit "LDAP"
+        set category "Authentication"
+        set tcp-portrange 389
+    next
+    edit "NetMeeting"
+        set visibility disable
+        set tcp-portrange 1720
+    next
+    edit "NFS"
+        set category "File Access"
+        set tcp-portrange 111 2049
+        set udp-portrange 111 2049
+    next
+    edit "NNTP"
+        set visibility disable
+        set tcp-portrange 119
+    next
+    edit "NTP"
+        set category "Network Services"
+        set tcp-portrange 123
+        set udp-portrange 123
+    next
+    edit "OSPF"
+        set category "Network Services"
+        set protocol IP
+        set protocol-number 89
+    next
+    edit "PC-Anywhere"
+        set category "Remote Access"
+        set tcp-portrange 5631
+        set udp-portrange 5632
+    next
+    edit "PING"
+        set category "Network Services"
+        set protocol ICMP
+        set icmptype 8
+        unset icmpcode
+    next
+    edit "TIMESTAMP"
+        set protocol ICMP
+        set visibility disable
+        set icmptype 13
+        unset icmpcode
+    next
+    edit "INFO_REQUEST"
+        set protocol ICMP
+        set visibility disable
+        set icmptype 15
+        unset icmpcode
+    next
+    edit "INFO_ADDRESS"
+        set protocol ICMP
+        set visibility disable
+        set icmptype 17
+        unset icmpcode
+    next
+    edit "ONC-RPC"
+        set category "Remote Access"
+        set tcp-portrange 111
+        set udp-portrange 111
+    next
+    edit "DCE-RPC"
+        set category "Remote Access"
+        set tcp-portrange 135
+        set udp-portrange 135
+    next
+    edit "POP3"
+        set category "Email"
+        set tcp-portrange 110
+    next
+    edit "POP3S"
+        set category "Email"
+        set tcp-portrange 995
+    next
+    edit "PPTP"
+        set category "Tunneling"
+        set tcp-portrange 1723
+    next
+    edit "QUAKE"
+        set visibility disable
+        set udp-portrange 26000 27000 27910 27960
+    next
+    edit "RAUDIO"
+        set visibility disable
+        set udp-portrange 7070
+    next
+    edit "REXEC"
+        set visibility disable
+        set tcp-portrange 512
+    next
+    edit "RIP"
+        set category "Network Services"
+        set udp-portrange 520
+    next
+    edit "RLOGIN"
+        set visibility disable
+        set tcp-portrange 513:512-1023
+    next
+    edit "RSH"
+        set visibility disable
+        set tcp-portrange 514:512-1023
+    next
+    edit "SCCP"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 2000
+    next
+    edit "SIP"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 5060
+        set udp-portrange 5060
+    next
+    edit "SIP-MSNmessenger"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 1863
+    next
+    edit "SAMBA"
+        set category "File Access"
+        set tcp-portrange 139
+    next
+    edit "SMTP"
+        set category "Email"
+        set tcp-portrange 25
+    next
+    edit "SMTPS"
+        set category "Email"
+        set tcp-portrange 465
+    next
+    edit "SNMP"
+        set category "Network Services"
+        set tcp-portrange 161-162
+        set udp-portrange 161-162
+    next
+    edit "SSH"
+        set category "Remote Access"
+        set tcp-portrange 22
+    next
+    edit "SYSLOG"
+        set category "Network Services"
+        set udp-portrange 514
+    next
+    edit "TALK"
+        set visibility disable
+        set udp-portrange 517-518
+    next
+    edit "TELNET"
+        set category "Remote Access"
+        set tcp-portrange 23
+    next
+    edit "TFTP"
+        set category "File Access"
+        set udp-portrange 69
+    next
+    edit "MGCP"
+        set visibility disable
+        set udp-portrange 2427 2727
+    next
+    edit "UUCP"
+        set visibility disable
+        set tcp-portrange 540
+    next
+    edit "VDOLIVE"
+        set visibility disable
+        set tcp-portrange 7000-7010
+    next
+    edit "WAIS"
+        set visibility disable
+        set tcp-portrange 210
+    next
+    edit "WINFRAME"
+        set visibility disable
+        set tcp-portrange 1494 2598
+    next
+    edit "X-WINDOWS"
+        set category "Remote Access"
+        set tcp-portrange 6000-6063
+    next
+    edit "PING6"
+        set protocol ICMP6
+        set visibility disable
+        set icmptype 128
+        unset icmpcode
+    next
+    edit "MS-SQL"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 1433 1434
+    next
+    edit "MYSQL"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 3306
+    next
+    edit "RDP"
+        set category "Remote Access"
+        set tcp-portrange 3389
+    next
+    edit "VNC"
+        set category "Remote Access"
+        set tcp-portrange 5900
+    next
+    edit "DHCP6"
+        set category "Network Services"
+        set udp-portrange 546 547
+    next
+    edit "SQUID"
+        set category "Tunneling"
+        set tcp-portrange 3128
+    next
+    edit "SOCKS"
+        set category "Tunneling"
+        set tcp-portrange 1080
+        set udp-portrange 1080
+    next
+    edit "WINS"
+        set category "Remote Access"
+        set tcp-portrange 1512
+        set udp-portrange 1512
+    next
+    edit "RADIUS"
+        set category "Authentication"
+        set udp-portrange 1812 1813
+    next
+    edit "RADIUS-OLD"
+        set visibility disable
+        set udp-portrange 1645 1646
+    next
+    edit "CVSPSERVER"
+        set visibility disable
+        set tcp-portrange 2401
+        set udp-portrange 2401
+    next
+    edit "AFS3"
+        set category "File Access"
+        set tcp-portrange 7000-7009
+        set udp-portrange 7000-7009
+    next
+    edit "TRACEROUTE"
+        set category "Network Services"
+        set udp-portrange 33434-33535
+    next
+    edit "RTSP"
+        set category "VoIP, Messaging & Other Applications"
+        set tcp-portrange 554 7070 8554
+        set udp-portrange 554
+    next
+    edit "MMS"
+        set visibility disable
+        set tcp-portrange 1755
+        set udp-portrange 1024-5000
+    next
+    edit "KERBEROS"
+        set category "Authentication"
+        set tcp-portrange 88 464
+        set udp-portrange 88 464
+    next
+    edit "LDAP_UDP"
+        set category "Authentication"
+        set udp-portrange 389
+    next
+    edit "SMB"
+        set category "File Access"
+        set tcp-portrange 445
+    next
+    edit "NONE"
+        set visibility disable
+        set tcp-portrange 0
+    next
+    edit "webproxy"
+        set proxy enable
+        set category "Web Proxy"
+        set protocol ALL
+        set tcp-portrange 0-65535:0-65535
+    next
+end
+config firewall service group
+    edit "Email Access"
+        set member "DNS" "IMAP" "IMAPS" "POP3" "POP3S" "SMTP" "SMTPS"
+    next
+    edit "Web Access"
+        set member "DNS" "HTTP" "HTTPS"
+    next
+    edit "Windows AD"
+        set member "DCE-RPC" "DNS" "KERBEROS" "LDAP" "LDAP_UDP" "SAMBA" "SMB"
+    next
+    edit "Exchange Server"
+        set member "DCE-RPC" "DNS" "HTTPS"
+    next
+end
+config webfilter ftgd-local-cat
+    edit "custom1"
+        set id 140
+    next
+    edit "custom2"
+        set id 141
+    next
+end
+config ips sensor
+    edit "default"
+        set comment "Prevent critical attacks."
+        config entries
+            edit 1
+                set severity medium high critical 
+            next
+        end
+    next
+    edit "sniffer-profile"
+        set comment "Monitor IPS attacks."
+        config entries
+            edit 1
+                set severity medium high critical 
+            next
+        end
+    next
+    edit "wifi-default"
+        set comment "Default configuration for offloading WiFi traffic."
+        config entries
+            edit 1
+                set severity medium high critical 
+            next
+        end
+    next
+    edit "all_default"
+        set comment "All predefined signatures with default setting."
+        config entries
+            edit 1
+            next
+        end
+    next
+    edit "all_default_pass"
+        set comment "All predefined signatures with PASS action."
+        config entries
+            edit 1
+                set action pass
+            next
+        end
+    next
+    edit "protect_http_server"
+        set comment "Protect against HTTP server-side vulnerabilities."
+        config entries
+            edit 1
+                set location server 
+                set protocol HTTP 
+            next
+        end
+    next
+    edit "protect_email_server"
+        set comment "Protect against email server-side vulnerabilities."
+        config entries
+            edit 1
+                set location server 
+                set protocol SMTP POP3 IMAP 
+            next
+        end
+    next
+    edit "protect_client"
+        set comment "Protect against client-side vulnerabilities."
+        config entries
+            edit 1
+                set location client 
+            next
+        end
+    next
+    edit "high_security"
+        set comment "Blocks all Critical/High/Medium and some Low severity vulnerabilities"
+        set block-malicious-url enable
+        config entries
+            edit 1
+                set severity medium high critical 
+                set status enable
+                set action block
+            next
+            edit 2
+                set severity low 
+            next
+        end
+    next
+end
+config firewall shaper traffic-shaper
+    edit "high-priority"
+        set maximum-bandwidth 1048576
+        set per-policy enable
+    next
+    edit "medium-priority"
+        set maximum-bandwidth 1048576
+        set priority medium
+        set per-policy enable
+    next
+    edit "low-priority"
+        set maximum-bandwidth 1048576
+        set priority low
+        set per-policy enable
+    next
+    edit "guarantee-100kbps"
+        set guaranteed-bandwidth 100
+        set maximum-bandwidth 1048576
+        set per-policy enable
+    next
+    edit "shared-1M-pipe"
+        set maximum-bandwidth 1024
+    next
+end
+config web-proxy global
+    set proxy-fqdn "default.fqdn"
+end
+config application list
+    edit "default"
+        set comment "Monitor all applications."
+        config entries
+            edit 1
+                set action pass
+            next
+        end
+    next
+    edit "sniffer-profile"
+        set comment "Monitor all applications."
+        unset options
+        config entries
+            edit 1
+                set action pass
+            next
+        end
+    next
+    edit "wifi-default"
+        set comment "Default configuration for offloading WiFi traffic."
+        set deep-app-inspection disable
+        config entries
+            edit 1
+                set action pass
+                set log disable
+            next
+        end
+    next
+    edit "block-high-risk"
+        config entries
+            edit 1
+                set category 2 6
+            next
+            edit 2
+                set action pass
+            next
+        end
+    next
+end
+config dlp filepattern
+    edit 1
+        set name "builtin-patterns"
+        config entries
+            edit "*.bat"
+            next
+            edit "*.com"
+            next
+            edit "*.dll"
+            next
+            edit "*.doc"
+            next
+            edit "*.exe"
+            next
+            edit "*.gz"
+            next
+            edit "*.hta"
+            next
+            edit "*.ppt"
+            next
+            edit "*.rar"
+            next
+            edit "*.scr"
+            next
+            edit "*.tar"
+            next
+            edit "*.tgz"
+            next
+            edit "*.vb?"
+            next
+            edit "*.wps"
+            next
+            edit "*.xl?"
+            next
+            edit "*.zip"
+            next
+            edit "*.pif"
+            next
+            edit "*.cpl"
+            next
+        end
+    next
+    edit 2
+        set name "all_executables"
+        config entries
+            edit "bat"
+                set filter-type type
+                set file-type bat
+            next
+            edit "exe"
+                set filter-type type
+                set file-type exe
+            next
+            edit "elf"
+                set filter-type type
+                set file-type elf
+            next
+            edit "hta"
+                set filter-type type
+                set file-type hta
+            next
+        end
+    next
+end
+config dlp fp-sensitivity
+    edit "Private"
+    next
+    edit "Critical"
+    next
+    edit "Warning"
+    next
+end
+config dlp sensor
+    edit "default"
+        set comment "Default sensor."
+    next
+    edit "sniffer-profile"
+        set comment "Log a summary of email and web traffic."
+        set flow-based enable
+        set summary-proto smtp pop3 imap http-get http-post
+    next
+    edit "Content_Summary"
+        set summary-proto smtp pop3 imap http-get http-post ftp nntp mapi
+    next
+    edit "Content_Archive"
+        set summary-proto smtp pop3 imap http-get http-post ftp nntp mapi
+    next
+    edit "Large-File"
+        config filter
+            edit 1
+                set name "Large-File-Filter"
+                set proto smtp pop3 imap http-get http-post mapi
+                set filter-by file-size
+                set file-size 5120
+                set action log-only
+            next
+        end
+    next
+    edit "Credit-Card"
+        config filter
+            edit 1
+                set name "Credit-Card-Filter"
+                set severity high
+                set proto smtp pop3 imap http-get http-post mapi
+                set action log-only
+            next
+            edit 2
+                set name "Credit-Card-Filter"
+                set severity high
+                set type message
+                set proto smtp pop3 imap http-post mapi
+                set action log-only
+            next
+        end
+    next
+    edit "SSN-Sensor"
+        set comment "Match SSN numbers but NOT WebEx invite emails."
+        config filter
+            edit 1
+                set name "SSN-Sensor-Filter"
+                set severity high
+                set type message
+                set proto smtp pop3 imap mapi
+                set filter-by regexp
+                set regexp "WebEx"
+            next
+            edit 2
+                set name "SSN-Sensor-Filter"
+                set severity high
+                set type message
+                set proto smtp pop3 imap mapi
+                set filter-by ssn
+                set action log-only
+            next
+            edit 3
+                set name "SSN-Sensor-Filter"
+                set severity high
+                set proto smtp pop3 imap http-get http-post ftp mapi
+                set filter-by ssn
+                set action log-only
+            next
+        end
+    next
+end
+config webfilter ips-urlfilter-setting
+end
+config webfilter ips-urlfilter-setting6
+end
+config log threat-weight
+    config web
+        edit 1
+            set category 26
+            set level high
+        next
+        edit 2
+            set category 61
+            set level high
+        next
+        edit 3
+            set category 86
+            set level high
+        next
+        edit 4
+            set category 1
+            set level medium
+        next
+        edit 5
+            set category 3
+            set level medium
+        next
+        edit 6
+            set category 4
+            set level medium
+        next
+        edit 7
+            set category 5
+            set level medium
+        next
+        edit 8
+            set category 6
+            set level medium
+        next
+        edit 9
+            set category 12
+            set level medium
+        next
+        edit 10
+            set category 59
+            set level medium
+        next
+        edit 11
+            set category 62
+            set level medium
+        next
+        edit 12
+            set category 83
+            set level medium
+        next
+        edit 13
+            set category 72
+        next
+        edit 14
+            set category 14
+        next
+    end
+    config application
+        edit 1
+            set category 2
+        next
+        edit 2
+            set category 6
+            set level medium
+        next
+    end
+end
+config icap profile
+    edit "default"
+    next
+end
+config vpn certificate ca
+end
+config vpn certificate local
+    edit "Fortinet_CA_SSL"
+        set password ENC x8JnPFva7DBCr1w+rLibKuwKkjX31CGXci79X5Z6hwbbe6UloZHbabIqWy19aKVUFMj8a7gKzScA0WaD/yCIIkpH768XzuzAeUXQS8IlecKXTXmyBimcLnCf0KA+3zjNaiGg7Jcv9wpQVLdY+z/aGqwWwoMp8oGtJoNPix+e/L/PA5wa+dlWF+KyF//cUUr2dZDj/g==
+        set comments "This is the default CA certificate the SSL Inspection will use when generating new server certificates."
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIFHDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQICFU7bwr98ZwCAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECBSe1HZ01fqWBIIEyC5x/siVkPGH
+TkAtKpdeKm0tPbbxtgGlVHj6sVexs4vKPgeWO3UkaVz/R2icMqv+3Iu5MllG8Dys
+uXc9oy35ygfa+3vMR38TKtvLa4GiJDfhcoVL5EU2vDIH0pSjzvj5pVmGSTAPa2Wq
+IceGziQFb6h1x6+Y08vFReZqzqiyLQn3o5eYx7qBElJANhSXo72E9nYZyjBXVR3b
+2prxag4PW/gq7+2MWkcXRwk46X7UOIBHpJnTn+WE/9vr43zEq0kXGl3Juuptzjw+
+9zOOz7AqUErtv0adDMdDkpV3KgcMSEczm5Eq5RIdbu1+s56AVZXo0ep6s6ISl6bc
+dRjKsCGcLbaFgT4ao2RNcJcR+c1fUKTyNJty4TLjwEtyiMecK6o7AsJSPLfOUkVU
+IuZD4SfYn2xMDSDR95BiY1eEvNFK9Gx/tO1TLUwmJXasTPXGYG0HoNbREcZjOm4k
+cBq3o9rM6CwDJ7ixMYS66nywjzfE+npPa3XopurtxG228+DKOQjJQAADOdHleOtd
+tCRCv4Fo7Ppzskskf9AMvDL74zpPIbu2hzP4rZl5+BzT/uvZMtNjoQDQ4hUQALmH
+qtudgrbVYNkEZIuTRjHBIJwF5Hiv/mnVElEhoZkLj8BNEVv//vKhnjPNYYsFYDdR
+kZOV7Ls7/uuIDJPJng9wU3FvJjFs9TtZi0/1w3ttpewi3eN8J91ybbhFMUIGwWnX
+TVwngK5U5MPMDWMbvJEkkStbZkQea/nu6+zB2Ky2cRqKPwGx1LKM8oHJQYX32ta7
+ZVtAJRMBynnyCkV0AjrCBSnp5bjS59dbBHj4v9moeI/sHEU07BojItPGx3eP4/V4
+tfrH7jG3LTMZg42T4l8OWl0WV4MpYaTdWDaxkPkujN6ePK8Qfd9EQABZEd1yQGHG
+0DE+NweB1KZuOBycKhFqjggQ/ZOZap9NVWR5NaadgW+px6vSuA0I6X9bSyvvYyos
+cg0x6uOJ1SBXJQg79TdXzPBtG/TVf/taEdFeklGHmGQjhVvzIRoeM8ZH/AI8KrvO
+Of+Ok12OSSO9FcqJA6JkZDDY7HOux0rk7+JaV3tS5XMfZvz5ytOqSdnAVddZ7+TO
+lh+aFxkXVWurshoE7q+OpTeECM79m1UbO11UNklG1BMwyQrWHjoTE0+BppZUKsM/
+QfBhsJ8XgZDoMZIsdl6otZZM9yy88OFFUGKGrqMOmL1DsAd3+Rtma7PS57MroooT
+ak88bgXOFnPaIWMPqkcpBdIlXab6EHdPU/l9bu0W/yYYERgEs3G5fnSddRO0BmKZ
+lX3DSH4MRWwhhHCWCTyM8C6LsdNZqJXFaBvd3ox34qe5MQRPZSO3VSMH0F0Y+8eP
+yvJpYmT9b52+EHNaBiGWpM9BfD2YESIx5LQl12+unCNVx5qTR+yYC79ugSi3XyDw
+5tEMrATn6uqTp2bY/V13YXUkWZED85XpgTFyteH5zyhMtcUUATm1sOGTSTKCvbLi
+ilpO6pXpDnOEMB0wIXjn4AkLU/UtNQwV7NXNLw7ZvcyR740kAr34kzBaPjDXvRPu
+2/XWyqUYK6OT5GN/y4G3SWry8oAMZZn68JgKdpDqoFIP6cvpdKDtZ2g99F9ZHjsi
+seHH0hvRN1vh4LwHrfRl0Q==
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIID5jCCAs6gAwIBAgIIX12i+iBDqUQwDQYJKoZIhvcNAQELBQAwgakxCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MR4wHAYDVQQLDBVDZXJ0aWZpY2F0ZSBBdXRob3Jp
+dHkxGTAXBgNVBAMMEEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1
+cHBvcnRAZm9ydGluZXQuY29tMB4XDTI1MDkwNDExMjM1MVoXDTM1MDkwNTExMjM1
+MVowgakxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQH
+DAlTdW5ueXZhbGUxETAPBgNVBAoMCEZvcnRpbmV0MR4wHAYDVQQLDBVDZXJ0aWZp
+Y2F0ZSBBdXRob3JpdHkxGTAXBgNVBAMMEEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkq
+hkiG9w0BCQEWFHN1cHBvcnRAZm9ydGluZXQuY29tMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAyaaHUGX94CPqteQ86hQPaqBltHmkOibPNeU4W+KGEA8D
+sOAyT94jtxkUJMBnAk13K3r3hAJoqbN/CubOyO2sNLGQBNZXmFKxkp/Ii+rrZLEb
+uCe1azBYQ/AXkBp8CW74bdFPSbORxpz4OATLRs5UhT8J0w3fKTU9Dbuq/w2p9enn
+cwhIVYtvMk+amGIBUCGzwQ3qZc2Wuf8zKJ6yze6u5qR+7WYvXDikBIXh8bDz5yow
+UJk30V/YjGvqhPFS4ITVu9zDScB46IF5PJvLUS2pgyqJAMlvsvweAHet2V9K73mP
+y1JdH1a0uKDsZF5BfDx+/VM34al3JObeBCjdGHX3KwIDAQABoxAwDjAMBgNVHRME
+BTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQBSxgNBxv2dd9+kY4e8OXrCXR33Q4Yc
+m2rtUxJICPT6aAhQ8qG6G4mGFFrA+LRCUDVT+CKl47pao6leFiuQidhi4IP2IdA/
+O4RBTcjKSOA2H8Ym7Emr/PGhuz4sJFoITH1d2ZwpHWZog6slu84aMaDFIDr2no++
+k+X3PD9zLBbHKFjAtrnyqS0wyGKgOcMcNlwQUY1obbRgyc1cIw1EIHzxdGHl1DUi
+k3pm21AXn1Zp3osGy2B4lqww7vqXoVoNAerzoDBvYIbIhfQpZyLBC0B5lNKshgrD
+93WLMRoAV/oh3mX/3n+V/L/VhKvhfiBFChPva3pLV8ohqkRxP4AflInq
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_CA_Untrusted"
+        set password ENC yyOUIW2cZAA85/2tiqertnGvrJzeHXiPCCW6xi/EU4TsPonHfRJghqXxZPekax9lF//Ii4/tHAb3VimAVPLrAZcjDD64zMVbRr7zH4RB2kTOl2tkuvtkn3SO5dB7FK8y+wXs8xj55+JXvWh9L356XqlVqpht28jHokvvbZ729xN/qiGslKn4CGv18HeTjWowsTEUHw==
+        set comments "This is the default CA certificate the SSL Inspection will use when generating new server certificates."
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIFHDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQIp0HvOLX6Km0CAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECIr+WDl7b+EgBIIEyMjdFyYLLr2Q
+Bp10bx1iYp2qkgfMm4+fu/IpBKiRQwNiqb/cFpy96WBuIDD7mz+EPJCTrXRDqCRc
+pKKGFrVGrwXOHf2PuhLR8Xx6qzPN7rTIxfGNKvKloAFIkSuMbgchhGW6aE6C26Lv
+SRn/UGXd4u6BGyGfwQLeoPa3De+baPebW6uSniybPDof0+6lQSvmKvR67Qy7NEDv
+yR2fmnwiE2kqt6GLrckOEK0JMWIyrMJY4y3I4pR816pNV2Ekue7dbr53h/ahiDLh
+0smppxmtFRUQFKKdBi3Q6TmvrqQG+bQN7uVxtmaV2M5Fbp/Xz49oL6Fvw2g/sMFl
+zRZoKLivXLmElalwCJaVgv9eQkV2OoISCQ6BlAQzLudk91j98RFTYZVMZdP0a/3S
+hPY6cHAl7WgJjsTSDanJ8LM14fjBJqxjh7GGQK/y2xfpvRoipdA6bn03hZ3isimB
+ap+mXmJtEc3SJfSPmCWIEtrFk/PtFEZtTYA9r2bcobp2lLJOtC7djliOsZv/C3Dx
+lRBxMQKQOjJSvXBO5WJaRcqg3kZE/lxAO8In6Vn40ObjsjubFRRx0W8yXpdmc/cU
+LKfm9I8g0yXFiYaVw4nf+NBPHlrXXEBS0QGLNEFnitdaRXu3+4wP/3MuTCdD7bbP
+Fu8PlseJpu3DXL7s+wk1BvSsmTfoFdeWCcObmvyqwcPFoJO5KtU350WMqc7MXT48
+sVGkUywXhjzTThdFAoI35/8d75Vg+lu7StXGNlj2KuXz0Jp7eaTlPKluF3jnXJDC
+XlNgjGmhYir2S2M0BXi58TSjaZrb3zhqpoAcGuE7iDko3xC9m8nhZHG8ETGJJGuS
+p/VKlFkZW5DQIkHzt88td7Skf5vq0tH3JTPqoeMyWNDDl/hd5LmVfiBmbBrF+0GS
+gwN+ftXWE2XGJp4FLdR5aW2vAGpO4CvYQtnA7oic+ojB9MGuFbas2AZZsnUNjItq
+FMyNenbGU0f/1HS1yR1QugRUaTBTUAedR74fAsj2uvWrLtXkVZIX/HpzraQvqjAO
+ndJVfU4tCa2No3kI8/LDc5nVOtvAmQD8le/9Jv1Y4QntUNJh+hwtZ2v5dsPQvHxN
+7zSpxje2Lz3s5DJFIICIZiJ3HBY6Lkv9h0K+FfIHwwIz9npZjIirzjgvVswucob0
+Mk8CaBdglU6Odpl+46sef5zoBjectyi4exL1gX26Z1HvG6O6JMtFMkmYVC27jgyn
+/sBQYnHutuu1+6ASwmrdyF4HDy7boLb9cFnsMd0N7qtkW9HC5QNvxdL+tthQkMTE
+n/NjL14ZNYrzkKQg1DbdyFMGbkMp0jXmZZ7jn9zAncFZsaHgHuN3K2gW0l6eai25
+pOaRiGp3ep5WaUndhGwSb2Ez6FGLUimKPCJeQQdZDZWrDgEtK3eW8xTIkeweGi0M
+2tvdVYeoT/TydNYWpAr/Qz1XUMaBflge18GPPhOtEXg7ku+ona8/nPkLcBux2FFO
+2bHw1ACvejgJVMAiY15De0JRh2eJcGG/4NQjPo85njCw3i4sB9bttMcEN87zD2JF
+97cPEFIsScqup9EIleI9Sym52v2rbeHo3VCXxZDZrlzkp087iVxjNu8/Dey7ZDK4
+qm4XGZIfjMAY7XgwBcw6Yw==
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIID8DCCAtigAwIBAgIIWG+791hfgdIwDQYJKoZIhvcNAQELBQAwga4xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MR4wHAYDVQQLDBVDZXJ0aWZpY2F0ZSBBdXRob3Jp
+dHkxHjAcBgNVBAMMFUZvcnRpbmV0IFVudHJ1c3RlZCBDQTEjMCEGCSqGSIb3DQEJ
+ARYUc3VwcG9ydEBmb3J0aW5ldC5jb20wHhcNMjUwOTA0MTEyMzUyWhcNMzUwOTA1
+MTEyMzUyWjCBrjELMAkGA1UEBhMCVVMxEzARBgNVBAgMCkNhbGlmb3JuaWExEjAQ
+BgNVBAcMCVN1bm55dmFsZTERMA8GA1UECgwIRm9ydGluZXQxHjAcBgNVBAsMFUNl
+cnRpZmljYXRlIEF1dGhvcml0eTEeMBwGA1UEAwwVRm9ydGluZXQgVW50cnVzdGVk
+IENBMSMwIQYJKoZIhvcNAQkBFhRzdXBwb3J0QGZvcnRpbmV0LmNvbTCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBAK/g59+iKukbXlpxtWPxR4C9I3b2t0PK
+ujvax3trmXDqz+Uqzefl3xMWtTQId1FOc30O7qJhd/BF0w04lsfVeJciR/f2M5zs
+diPdmYRczWLcPMrceZsiCGAc2rKtlIXphSmK5dKWF7D0Z95/S7OfRSMyt5r93D0P
+v97pMnvLLs6r52vVJkTfE3wGc18GpzFqvRJ8HHVDLxlkl9tLNTYRBWlA+CLSpAFp
+Xz7T3XVPu5bteMBbFFgIIV30NhyS7F8cxyjj61KHhzeuHwlIqBv2Geil8MNx9q+c
++hfrr4IYvP7kQ0fUS88HGQg67Ts36dcELt8ytWaR2Kc76DyefuBtN8ECAwEAAaMQ
+MA4wDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAV8s7tTzlZD5jV55X
+kLcHBCRF+pXfxO4x7HkgQ6oMVeTF0LDTtA8ULAX+GY6Ey16Sue/vDIhxSLYSV2cT
+VY/R63I2my81HMnvuSihtjcbefX7cj5xGUqKv10mu84da7c0ysNe2uxAhJZny1Zr
+pqMUJJlFRpSaJT5i8R1viwiHOnzT2jvy5YUX9YPqWlsVU+qYVTFy2lVxIyxAeIjc
+gZ/gTg4+gvsueuA74NQ0s8Ma3nlkdMSFVZ2qEAbckdE2jVfCVztbHLWkRYRjXN9I
+k+95BxagJszN+NfAIbBXt6IxfQ5j4NAie5cdtqS1xw/rMTt5yLKKbelG/FTnUZUl
+6kb+Ug==
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL"
+        set password ENC xVQmP0TWOviCE0bViulZTB7Cgbk/W8jUok4T/brBbtXAApH70dI3V6vXIcTNniytnm7F/hi2gyG++YKjHwvi2i0LXiAXn1qrOKPR+OEuJoviu70+fs9ZVpz7YyVoVjRWCVuBevtBssyQe/KF4y+00wgtgRbmr25ZP+EmNVea5CTRWkmcVZDfscQ4Zyd2KFXcmWrmCw==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIFHDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQINtka+dXlh1oCAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECOQR1klFy/j5BIIEyJOIsCfUnJ9K
+IfFgrp5+DKgaUimi+dj31d+T5dYnU11guXMQ4zxjavW0Y14ElB15vSLV2+VMNNf/
+cvtl9upgW3qdb+v0OrivTfy/E8/95W6swhnZhl3OJZi/5UxlytwRy/ZTGoHUtGr0
+TcIc7zwjWyV/8YDwbo1vR+TwGR0lcWueKcOt+P5YFAKdf4uIFbLlwmgVxNNAMI5w
+p9Y0FmugNvyNjsCRub2GcxtjZDHigEuFHIx1PTjsW5IiwqplqJW+B6ddbe3NhIxB
+S86HGQZuQsBLphzi4xrI8iSFsmyEkKmQBsbvSPbhNpWzpLDd+rEZ8ZKYtS72uaDP
+/edfDFXxb8GACsCcN7I8I5+4Ttsf5seJ9g26f8yuPAcif5T1mJXQici74xuUN2cH
+lzOAh0UjF21r7Cj7J6CUXHAf+EGaRjbcb1RLA8bDeFF+wHWCIPXMpriOq1XxZApv
+JegcCm9XSvPDpoKfVyq4WPp/YQGNF77xAKMuHFdKumhIiA3OxI9m0DM0kcFEKUpo
+9OD9AuCqMQ2qu/JiDUyZ5bGtEfRaayodGgWtYvYC3AZ8Q0z57Zx0a82Jxllnvp/O
+42XBRMCzC0bKS4qNtiDasgqZMjCaJwDUVBYjebuoAum2wF0XWu71FNtRQ6E6WmQY
+xQuWDhTjISBel4PykrcdOMbC4WeC5RDM8kAaLLFUzNakfmBHHJX8miqvsypBxGhs
+OXxbMeFCuCu/aVE6nYzp2uvynbBsA9XHlmRh1qj1UBK/7I4E03g/SEdTzQBu1vLA
+2vHdS+cUxlLw9FZtvtQqd/efqHjFZrPZuS9xdnK31/Lp8W0qDQWAXry6hBGhYpc/
+fM7zjw07fQtt8xDm4B0+rImMdnYckKGSq6e+6+761l2OAq0VdV+f3I/dVkXEr86F
+FTVZrGJYj+DGK1unoJtGwru3IuWOgpZiXuw3HztJcs9+vcpJh1DHFBrkjuK5Gi5F
+XHZ7cxoWhD43MNZAuBmjQnk+hx6NAVQznnM1g8Kd8ufz9SJ3q7QKqKiNrPacPItG
+/TodKI9Ga7QPgN9aUtFSk3F2RJfXahgjBDi33tR7oe4RRgFT6SRD5UkppzOSDcvI
+7DxW3jd73tyQTjfe2ne+hlaMI4CFyo+wqhunnlNDe7WNv1513sS3bbTKbpYbzdkJ
+xrVH2dD5Ira/CQxr41J9uMTYJdgPE3pfLTjseXvpiuvHplzbUOPHzuhDmYVTFe1S
+GBJXhnCTpaKbnMJK4pBqFGiPmjxudhHyTmSwY32XxxcOQnmW7PHgBPaONvDSXlzx
+6DKhzKnTz4UHygXpUz3xdXvIiIFxPdIZ1A+40QTqpgPtBN6V/eRxyK3RY7u/t/HE
+JThTlxORpJ+JV+d6Z2rZIxBbb+Iey+4TPWijI2UGucPvZDTa2Le/kMxjMP3Kq4Ew
+LGQ4rVOuoMqOK/bnqPPgmxgp0Ns7mYTYLfvaqUkXH0rq9dva793NksElm4OhyxN+
+luHPAsV6VyymP4FHvh7vH7BxnX/3tNle8tg+Ygi9CYCf0wtI/fQ4boml9gIbKaN7
+rAFktz2dGAO6m59mvPuG48jzWWzdNARXptLTW2epS2lRch733BlWGlxoGQPDkjik
+oKT2nEfBx9QEjenLjy/Zyg==
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIIDyzCCArOgAwIBAgIIYiKK0OqsoeEwDQYJKoZIhvcNAQELBQAwgZ0xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMM
+EEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGlu
+ZXQuY29tMB4XDTI1MDkwNDExMjM1NVoXDTM1MDkwNTExMjM1NVowgZ0xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMM
+EEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGlu
+ZXQuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwdpfJMtDbIF4
+LBDuX3AI9pGspllFaZzp4RO2yY3eZ5R9M0b4jZyOyhaD/LX0UfvmyV2unel+ubwo
+sKRS6Hp4ac67am6aqATVEsqndPbdZtOPONUeJbt+hBm9fbGiDw/jdBbx5z+XUsrh
+iBxpzY058yAP4tDqgHXLFfg0N3aRVo8dX2HJvA2b+6bMDs4sBUw4yfWTZYiA+VJR
+jITdAAJodJTxUnbBx1hDH76H+0kyUx6avcRS746h3pC/X7BMU4Y5vFwewEkMX9Od
+5w3gu2l4GohtYYAXlguH7XdbR0uQo9yjhianUpQrwdg1T9guwpxw+ptdPFnbpvSr
+uD4BbpUhlQIDAQABow0wCzAJBgNVHRMEAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQCa
+XHDoADMYhYcPDde0gYAilJRJdrI5J/EegxsnZhrTDmDJoa92mXHeNbBa92ZiJmIs
+wW6iiJwagdbKcbIKlmeKUoxMcRJ/LXMMzecSE6MdvF+O1FH6NbYsEZEMgbOcRKJw
+FO0sA4g/TKGyhggPzsr8OSrTY5Dy91NkFETr1vaB3Ioomvy3vvuOgjyUHpizY8GJ
+ki3RMyz+DoUiFIRDpTa+giX14rdIn5aHlhPI3LDOFktvgXb+ZooSWqqlKTRI9l2I
+YPjJ3ge0GkRRDjn8okLpCnYuDwVqjcN5LJUAk8ujffFd2+ANrOs644v9gyAy2E+x
+EX/tuIVR8Wr5MtbVXHuM
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL_RSA1024"
+        set password ENC 77VL7np5WBnjEnWbdXF6mNfXQCqpu7RmQXGfa+T5xfew1wOhMCupk7Bg9dyPwV/L+V1SgM2jg+Ad5OE4lhpGIr0DI8qnhqvdJGGtUWXwvn3p+fBEAYXTLkmx32hY24bfCUgp9eugwFuYQ6GF/Lk9IAqA1IToMJYYVgyjnXcQuCYTPc8OXX6RDjtEDZQkbhODfpgI6g==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIC1DBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQIZodmT62ew5YCAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECJA7cFJfp/NiBIICgMAm0alIPGlc
+h0la1T+xCTl6FIESuc3MtF3k7qRP2LjBEB8LwXjccYI2PLiNjvB8EtpXXMKl4kDX
+xIu6pbdPkkaTqXr9oZwSPGXcLzOeY/14FBpf/JyIf9ipo/PzjklvYDXr0BljgcOW
+eSKCK9O15G8X4ZQk+uXseScjpsp7rdG6CX976BFXEs3BevgSg4jV1K79wlRUVeWq
+SQhdzrfklObD0stLRjA78+JSCMrRbsQRktRwW6/rDI82LeClGkzoig5iJ1aLmB1L
+QC71w/LSWApqeByJB4XJeSeX10L8s8OwGlhZu7MNH1zHX7W/7xrHFLZdjq7Ltfgx
+Gn+luJVPlmuZiXAcVap6NnV61odxqBqwxg9HKCcUxGmNrUouxrz+ga3YD2EZfKRM
+xgm58J1NaV9Vko00hoiMB+UUwAfeqzgBtWW9m784AmDiu3cNz9hIxEixjaE23fEz
+NvbM1qfa1ILPU+hjegQh3rzk2vzB5py03k1P9pvzKmWMyBMR9lXXVbPpEyYvgqer
+l3TQli9e+jIGEG/fYLd9q2Xp08eUBk+T2hLQVzB+nDl4dsiIOq1LzeY6My9KjYAr
+AjZOzeYLjvdDrclmK3gJWAEspOyma6oC6QbJ65kd5tXKdpwXLOznnz4Q2g6Wr0R8
+yTZQH6AYX+KlgDD6HrF/P4qUP0p9UVTTkPRoXEX2pHB8/+uTNNJVEjjpQUR74tRg
+9PM2+1OOD01wQV5rALn5wr2oYT+EuGAJk9V/c78qxU2AOZgHwqVuvVRsCG/4RmJe
+WOxVLQlT8W2oUi8cK13h9bjLrHgKOWlBihyVkxOkAbspWGY1mFF779s+bmjo17Io
+J33AxgvVdJc=
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIICxjCCAi+gAwIBAgIIDEKP/BD32l0wDQYJKoZIhvcNAQELBQAwgZ0xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMM
+EEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGlu
+ZXQuY29tMB4XDTI1MDkwNDExMjM1NVoXDTM1MDkwNTExMjM1NVowgZ0xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMM
+EEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGlu
+ZXQuY29tMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCqUhAEi/1vMZKOQzJ2
+ku4chOkggI2Zl+WMEDMRRLDT8a29mh34xBrxA1R8HvkTJcSqqTucvUn0kOwkvXb1
+x/SzjoMoKAzj0Qc2ICZbL6+aUzkEHz3xDqAGjSAf6DuWUIsp7kqs9H3veVxBkM6Q
+NzpPrvc0UfgqL608rhJs2dKIFwIDAQABow0wCzAJBgNVHRMEAjAAMA0GCSqGSIb3
+DQEBCwUAA4GBAKm6a/RDrlmQ1mtf6xkDoLuEEmb/Gin/Voc6PPljBOB5H56EsVyI
+AjmBOOZYggoEea/o2+Syi880LEOXqi0L9VQ7iQ2RiM8JgVUvVarLD4iPitdmy5yq
+UVuJ7q6X7cYqkY6gxN5LeU4+8zx5ESZT0dhJK/DXNcCK0wwL3PX5MMG7
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL_RSA2048"
+        set password ENC bYL6L5i38M+NmycDWuEI5bs5lIUo4PPapMHUu9xnd2ob/DlGfYekbT/Vw3pRafsmUzxfJ6QIwukwbOU+lSgR7gnE2BUclCfUZOOtqGr5U1VtjpDtIht7FpZC1ms93BA9Ri6pHxQCsSCfUSEAlOAexe2aCVX1aYRxWZQCkNg2iTIUlWPEy/BffVy+xV6Mco9VTI5xTQ==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIFHDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQIPr7fyUxgUsICAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECDjpP9rXBBw/BIIEyMNrvGmbm63x
+PIyWDvXadafsUN0FIIW+lQBzVds3FduChzNSwA7JzLQZat37dJ+6qBbKdfH//VFv
+98aV2VW5zksQDNw10vLQDeAsTWmAKSfvdkBlMKW6BciJFrEuNgCPae94CGYp02ni
+QvSrl8kp3x7nD/MPzHiMcGcnWIVGkPKsAPgTM5JJtK3Cl/bVJUNRnhXRBRCQHXoQ
+jqz9lZskrjt3DJUBCKVT/ZpbvvH4HQ5Y5dJgZ1tRKiajYphv/U1ClsiAzRZ+NtoZ
+vpPhrUAG4XQkv3xhOjiNmc3APip5+27FB8MbYsM5PXNPUbQOmhxckl4heOQ7pDCL
+qTdXclp/Yijzempgwel7bB54nWjr6+UN4TyGkwSTMLlAz+yADRkZ14il5WebC5ik
+go/Kw5Ey6snz53YLrW2uH1O72QazbCOiigSaeNZnCuzfKyiaU+2lYHRLjz/pkggs
+3wOQzTuP/4Oo/aLM4PafWcbsVNpQIDUJskLVNQLTAWJV3g+gXPUEVLlxewM6qIMO
+nazp2z+7KS780aH3M9gbP6zMdENETinXwc2ZCUyDrDlXbgfHG7Y7hz/NrTdGeLzN
+snppKyMwS0wPUSU/9MpSVkXrW/z5Raq+H+UFEqTV2g1R8vioxZe4zhjno6NnWhuu
+xBmA9JInFZDKX+u1/HWxDB+681f05oRKsqXxA7vcrVEhue6kpu+Ae99CmybFvVkO
+JWqEU5GOu7fNEM3bvs6G7FLy1GG8fM2EPszkAOYUys5HnwDvsjf6Y1WUjB2c71zX
+H5Ly3s2qAu6J8miXPxN+yEUr8M+soS7ccM9m86eqmMe8TfL5nU0RyfwGWRCZP1cG
+rxkPDsE8AU4P7QiI66heKnJhJi9Sy6xEo6TRZPz6/MuMuk8msPEZ9bpSSs49xGZ5
+4a6l6Y+VjVgxHvsDZdJD80+bHJrvRblrh4AJ5RUEX7CpIhy89GJMbgs4Qyb5VZP7
+lSN4enxf2iBTRdPAnukY5BJ3w93jb9StlYlI9gVeWeycrvAJnuXm+ZhWbOXlS9Yd
+d2xgVjh1UOzWbYkVwEXVScxPC5x3j5NVaB3a6tcUgsFZkKGkoV61j810T2R42/Ik
+7WyZD5mU+7O3obKTqO6poh8ruChJgNQzbVleTnLWxz1WGHPpq+RevEW7sXKh688P
+G6BdGrnRUI1LizWNId1b8Z3XldBwMFXX6M4CQ7fzcD7jw20MBCSlQU88IXuHd9DC
+yJfmrcOGEAnz8YY8zUlO6rFQwvqqnGmdmdrCx1p3+vA6L8dStvxHQ6OZDKCoHkf0
+lrGL8OovEJLvQuEgneb7vp79aw6wMdasmxo0LFskiDstWgvJ66z9iQRy+Muu/3yp
+Wb6h04HpFryhJkhUp9XWqO5Z0K7HGCREOtBeFdGXO1rhucP5BjeihONcImwbEFL1
+G3xTfMm/2rrYwxUfl9H642JnwbMkRTw2E9tURnKuhJDoQw4BgZuJgs0/71NKM6+J
+yn8zX0RRxjCxj5b5Fn6uFm1hEyrCdlorVEuA861T99gwpfXSaHg4w2IpoO4PyPbu
+VzRGX08FQKRAcaQAfFOFoHI4iczUL/o0O6ZTCUzJ1GkMlMo3JJZdmyP4F5NU3x00
+4hUhRTph5GKifw0Ri9j/ow==
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIIDyzCCArOgAwIBAgIIS+ja/6AJ0pkwDQYJKoZIhvcNAQELBQAwgZ0xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMM
+EEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGlu
+ZXQuY29tMB4XDTI1MDkwNDExMjM1NloXDTM1MDkwNTExMjM1NlowgZ0xCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUx
+ETAPBgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMM
+EEZHVDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGlu
+ZXQuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo9Ymv1joVIhI
+aQMVx+oNYMGyhV62BSfl5GM6qXnYLFrzZGaSVxPM7UqjQb71jYr+9UcpTjw5Gkra
+/R7ONMWHo52n37XFnjZqOCUz05brbEzV91P9/DXnNeW/fO2BxZ9izz4N9FTKU/0c
+CKpd3zcga8qERr4r5DkWQIUKsBQz/gw0gTOCBKbDhyYwIZcNMcWl9jaU5xa7prF2
+06m2BNYepVyN7pWgAwKYox5/haZZNH0S4OYjki+Urjmbwhwty5O0QKU0O1nX/luA
++8j/SK7VeJkzLHAoMt41A7QeThSwPn2IEpyy13EtN+CykwlEFUkyqkNw51fUz7oV
+ahXQK0zpNQIDAQABow0wCzAJBgNVHRMEAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQBn
+cJQO6GRmzOivJy9xJP/W+QEDeR7D0eA3e8Y8T6+Tlg/lY4WoJBhsXm/7GhkAqqGP
+1RaVmiphXuiAc0W/az0NCxeM0CV+lkwJ9K38SsO+pZs0oCgNgXSCmlf5Vb6ucHbq
+PTJv/Lkw3hJJGqyNFrB1NrkCEX3QqJTPd8AIhZAgVaqGxwI/x01iQT7c0gSxfhzV
+5gHDo9+FFwx2JsaNVqRQEpJSZQpk99WX6D8djTqna3yxwoUV45DNOew/EOR/uqkx
+8K7VyG3IoVrM3uG7hPkAfExe6KcbE8kvX9gN5VKU+t4cyZibah8GikYVl2zTEjgK
+0LQpAw/zRXh3lvPF0Nh8
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL_DSA1024"
+        set password ENC xhpOr+3UB931b9m6kW4TK+QcXiC5RRi56YN50goTnS4zfaxjOLBfuviq29DQcqv2qoPwJypLZFxcaXOG8x0Ci1BD60I/GcvmYwSI6I7Ps8cZPm3fkQYmsRjNVZoEQlZFFCpq3R9FMcXobQC0SByvQX1oMwdtGPQxf69g1seFMKs1PuWpx62CUQYYJ80muKH/102OJA==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIBpDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQItXbSw4UEWjsCAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECBtm2DQO2p59BIIBUPQNN/+++f40
+fZrVXpIAfyeV2J9FXP+XDwga+EuAQengoR3YOD1uSe5HT4x2txtkYdQpPF6rdSgp
+sTu96WxlN97oKP5ruoJVSQLqaCAMfyg3yitlUx5JpfaL7I8VZ0g2tmGED1SiMDHt
+atcOuV3KfYQxcef063OPTbEs7TFoOjr0rtxEbSSA4bn3YHj1CKT7SpeW4AULHNwH
+SCOiLuxqY1nVK/LgvystsI3uDZS28Yzg+ROXgRln0bRfpf1z9xU5bXiA75ZG/MKJ
+lbdi8/TR+kY1QT/Nu1slvi7ns8IUomp48sQpIhCZhk3Q/4/86IPZapiSVCsAu5tg
+k9iP4kSjBtFhUnxJhtHEZXebLwBBs15L3ezyqbFZjsiqktc6X9OOUtgFF/6p5Lk3
+tDdZEQLWpaPcecO1sQ5ddcYMETdKSiVeay89YsWLKBLd/+2OrqclPw==
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIIDiDCCA0WgAwIBAgIIRIMrPIXeyAAwCwYJYIZIAWUDBAMCMIGdMQswCQYDVQQG
+EwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTESMBAGA1UEBwwJU3Vubnl2YWxlMREw
+DwYDVQQKDAhGb3J0aW5ldDESMBAGA1UECwwJRm9ydGlHYXRlMRkwFwYDVQQDDBBG
+R1Q0MEZUSzIwMDk3NTA4MSMwIQYJKoZIhvcNAQkBFhRzdXBwb3J0QGZvcnRpbmV0
+LmNvbTAeFw0yNTA5MDQxMTIzNTdaFw0zNTA5MDUxMTIzNTdaMIGdMQswCQYDVQQG
+EwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTESMBAGA1UEBwwJU3Vubnl2YWxlMREw
+DwYDVQQKDAhGb3J0aW5ldDESMBAGA1UECwwJRm9ydGlHYXRlMRkwFwYDVQQDDBBG
+R1Q0MEZUSzIwMDk3NTA4MSMwIQYJKoZIhvcNAQkBFhRzdXBwb3J0QGZvcnRpbmV0
+LmNvbTCCAbYwggErBgcqhkjOOAQBMIIBHgKBgQCMPQjfSZt0MVPPsxRPTZ7QJpJ9
+eU86vC8eamdaov34eTaggDDhvFp8w8cA4YSJ1ZgXFsLL+NF28ajcivrFbsWfRxpn
+cqxESVwafx+Hy8Zev71/oKJ3Vhm9OPhlyA26PiBy64Jfu223xgyeOfY4qrzs+K4H
+C/Ldp1TGU+u0VI9+WQIVANzUw+AYzwpwAoTkUuO8bQjoEqyRAoGAb39CuZKghHGl
+U6cS3o1XBRCC8Q26qTMiiT0jrTW2Eum4Qbx0IDKaSSditGjLLHw1EB9BRzRuE1EG
+ZcONVC0txeEopnWkaDxAQVJJTwXsRWPDmDOlMw1eFOtI94ZH0tLtyTJjmwCHZr3W
+GsCvzASKyIfTEsBfw2E/jPAkdoskTGEDgYQAAoGAYM+KdK4Riar5KCS0+c5Yq7jw
+/f0rrBQnc0r+VncbLjh42d+fYVd8Kn0Wxdl7osROA0DUsP3BX4SjRZwqZ1U6td+y
+19CXciKxbH6du+X72OsxnJ37roQWuwG4Bg1d2VW2terslMrF9MaFd2h6aKFxSj4R
+uPgfDEfXD6OxGMWxrn6jDTALMAkGA1UdEwQCMAAwCwYJYIZIAWUDBAMCAzAAMC0C
+FC7ssUxnzldoPstu0GeX1gRlhhVaAhUArBGODwjYTJs4fUmDwnq97SoCYIk=
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL_DSA2048"
+        set password ENC Lz9fP5MxUuZJucSChmJ4LTJ4K1nkQhw7vdb8fbokoa66nJ74wOtnrF3wmepEf2A+ibuK5potxvEDartVIGWeL5xEztbC1yxu+oTZ5WYQnIdIwunGhhc5riC2SPYXDJ96Urw5gKMbuoDrY48aZyky9hzVICNYDILvUPPIkWCyo+1YvEGmBU51/MPbQ2MZgELcuTPlqg==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIICxDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQIb41yUlmGFM8CAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECLryzt9Kf8cvBIICcFQORICGQ+ov
+Pt9DzWxiB0lyGEDY8r/9Wnln7qTQAtAeBAQKaEowK3j0+OlifwauiTWU6joiiXxJ
+2JFFyiw0h3Hc5PZKtydvArHgssLDzR1MTgjGHjOXTeyBlcSR6leg7Eqqwz3ePd8U
+gdP20B9qoRdfHxTc3EFpBtLq1xrlAOBN2CxSWqkt8zA+lT0cz1+ndQCMTAGM/G05
+oti2vVamKhUTshf2Grh9YYQx5VW4SyqYMrcZP540JNVwqoIwsknfSPYy6BpH/XA6
+pQou9RcyWfvmvRv7jLCrNrYhRYvia9nQZPyqeaNR+uT+DpCehQ4o0vGqadvtDp7t
+3xRpUw/JzpXDz6DWtUXMZ5hxLxn5rImJV+SotFtH3LnkmL9hiHdYki5sv4aikStU
+mT/iI/zm7ETgH1cYtDUalU7SjEHIe1yqSH+HDMdyS+rr3GvBSHb4BIBIT4tWGqqc
+oxWelbN36H9tNCsVYBk2UbclX5+BsVWINyLyVOFoFnFRAA0Oo0D/dsycceArHhEr
+71kYlsxYe029UQ4h3HD+p8s0yL4tiL93aIIA6VckSQ05d+loj12TyQSrrokvIGaU
+xrvPhoJEM0eGZKyDuujWcjx7oBCeEg3jPOpPtYqdXgw0He3D2SUBu4ZvNBYwAgPh
+RaAjAKFzkmKwTZWy7/pViZowzU7NFv3A0zdW8/gXgZkWNyULcY+p5Pm9QbUo93gI
+4Y2A5HyCba/Bfz36BR2dZcrrVoQ9W4garC8RcQwPmdJ0yVDFE9N7Ern4KMsxyaL7
+GUZzMtd67BLDvwKV6Sf3pwMx/r9jvKX3HulKhr7Jl48sLMtoEZshrA==
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIIFMDCCBNWgAwIBAgIIER5+H8FZdDEwCwYJYIZIAWUDBAMCMIGdMQswCQYDVQQG
+EwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTESMBAGA1UEBwwJU3Vubnl2YWxlMREw
+DwYDVQQKDAhGb3J0aW5ldDESMBAGA1UECwwJRm9ydGlHYXRlMRkwFwYDVQQDDBBG
+R1Q0MEZUSzIwMDk3NTA4MSMwIQYJKoZIhvcNAQkBFhRzdXBwb3J0QGZvcnRpbmV0
+LmNvbTAeFw0yNTA5MDQxMTI0MDNaFw0zNTA5MDUxMTI0MDNaMIGdMQswCQYDVQQG
+EwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTESMBAGA1UEBwwJU3Vubnl2YWxlMREw
+DwYDVQQKDAhGb3J0aW5ldDESMBAGA1UECwwJRm9ydGlHYXRlMRkwFwYDVQQDDBBG
+R1Q0MEZUSzIwMDk3NTA4MSMwIQYJKoZIhvcNAQkBFhRzdXBwb3J0QGZvcnRpbmV0
+LmNvbTCCA0YwggI5BgcqhkjOOAQBMIICLAKCAQEAkMIsqZlZ7KjzPwkRQH+SgxtM
+ForLr+DM5+y29fcZrPR6iSf5EL+vXGxN8fZD5+CZ+qrZWncN62CHQK5oRkCsQpWa
+VCsebH0xsdEFMQE3101fEy9yc3DIMR8DdwL373/H6wPJpt5+kd27TSVtIzExyK0r
+lB2vUnzN/Edjy+G2pfIjTFfNxa3yl8TCkQ2lao+Xm3Ft8vU+e3HbXU+di+1erUOW
+GcoYxpw3/yOskXc+UO+qLmTTQVasMo2DQPxNuhBnTFtx2C0vJb9pc/XoUhvv2nHI
+BNGolgEa80HntDRWVpxrNz19ZruG8eci3i9JvAY8YCeuSbYyk43lv2oEJ6VY3QIh
+AJ3bBv/+bb+3i81aGwQbMhg3lWkwpic76TCqOd5n8lBXAoIBAFMZFVIwPapbohyG
+eapeHiAHnV+hJRb411EJv1WQH0FsUlTBaT0guDrLoRRnHM3cNYJMWWyxa9axL8aG
+xWMmqvqK9GpVq0Dz4TlvatAHuQxxep3kADQZ2/PzaXSygCrsWhO2uSdRfAFr22Md
+QXx7LSxfccr7u+E64X8XZ7RwXGyyxeVQVvfYWcF7P7HTg00pAzDlFVzfZ1LlAl9p
+QrqLxWkwmztPiVbF3PxU+qBQ+h2pCTT9PPU1S1wAHYyTwRqGGziuba7sEROT5Pqt
+m4kOLtslaQj4Y49L81+63iGUm5Zfkhfc7ZaduZ5WS3S9ucv6fajp3nLKk8ejAsOD
+Hhn1n5MDggEFAAKCAQAMqgvSTIU5AVyjWfQZ7QV90yOSrEJYyIuhyGJKv936mknV
+StxPkYwLY8hxQVu7wdk7MnI0IwD+kNetfM9WIxHHZhzJ7ocNIVXhu7C48lY5rDo2
+Bmj/I5rMlwBVWqnQ089y9w05etN3Soizea3GWSU8rGIVO0aYk0xSdCfnytirhNmO
+GtCz4SuLLugVtIZbA7O+XweslsdOkbDvHSKRB/3/GIsDx2+FpXbh/G5+/lo5FEuo
+NTvv4EI+F+OlMa30ulGnLhEpIkUbC99y/bNUW+NTmqHQFO6gFErkFLx3MvA8gFUq
+MiSK7UHOQQ81hL6W+gxOT06wIBdlVnxWIRxvsukHow0wCzAJBgNVHRMEAjAAMAsG
+CWCGSAFlAwQDAgNIADBFAiACFui7yDT1f5u6ZUcR/ic1UR8vNPhz3UChom9LfQrE
+ygIhAIWHdW59CI+EaKKfERNMuOjSXyBCFakzc9NaEz7MdUKt
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL_ECDSA256"
+        set password ENC 4msVgu5MD2Hw0qQgDCXzgn+dzLC0bpw7tz1T/cHDtszRpetsSRg8/ave9viqVKFlvaOLIlun/aAQm7LU5oEXl9Fw+GAM5VojJAoOauwLWh6A+KsXfwKR+EJ5NiNv1RPJ27gy37io509bN1ZdnRCnQcSW9bRh0hMrXb4+jkXD/C+Vlh8wQLUB2gs1FzxsLzcBWauqGg==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIHjME4GCSqGSIb3DQEFDTBBMCkGCSqGSIb3DQEFDDAcBAgv8evqPBjKTgICCAAw
+DAYIKoZIhvcNAgkFADAUBggqhkiG9w0DBwQIl0mdg+z9b88EgZD2y2QmDBAqc/JZ
+g7r2djq77TcRsGz9ciXZjN7L0+zNrGE9nbKjGSkH9WK5ZuPjl8LRai9d3VqOEv4X
+3v2vRKKx/e37rEdE1Nv2nAWfFTc/8xkO9NsiedEFDyqMiH+QMsKXLeg8oQ2Snj3x
+xh3azi0NRLZrXvS098gxi0hAyyXyS7iIv4/mKbtT0hBl69eqJ2Q=
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIICQDCCAeWgAwIBAgIIUO2Xz/O23rwwCgYIKoZIzj0EAwIwgZ0xCzAJBgNVBAYT
+AlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUxETAP
+BgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMMEEZH
+VDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGluZXQu
+Y29tMB4XDTI1MDkwNDExMjQwM1oXDTM1MDkwNTExMjQwM1owgZ0xCzAJBgNVBAYT
+AlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUxETAP
+BgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMMEEZH
+VDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGluZXQu
+Y29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKI20FfIz/viGo1cpyOQRO12y
+DP9Z9vIRf9ZLyduSaTSko5TLiu19EmTnWa24V3TmWJMnZJBTj/C8leFxWnRheaMN
+MAswCQYDVR0TBAIwADAKBggqhkjOPQQDAgNJADBGAiEAl5vPB5FSNG0RupXHgvg/
+7G4txdO0xdNoVMY+HsxamH8CIQDzbRxqt+BLj9Ot/lIhaRjGKIAZ7Gj9Ysp06Qw8
+erub1w==
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+    edit "Fortinet_SSL_ECDSA384"
+        set password ENC ANn6ukuA7daiJfm+UERXml6XsfEBPKYEiYlzt50cl252FCnPxsKBaw5W+m9F0NbGZrxXAOuMNTLxLuN4e1JFTi7OK45M9/L3WmyI4f5yJSE2Jzr8Gl9GIMmkZU1SfrfEKF5rAt87DCuJxrfhXAXfQx2T0Lhs0GZ6AnoADZULXhePITeaHXx/3Hr0tjIzGp53rX010g==
+        set comments "This certificate is embedded in the hardware at the factory and is unique to this unit. "
+        set private-key "-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIIBEzBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQIAwjuAKhHRS4CAggA
+MAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECKKZQzAIGCsGBIHAhNiOiHs57gIk
+ukOidfPwZW96xAHsYzOUjzcayPzCR3m6gvUPrSGmqOeCQdILJQJFm1m240uYDfg7
+iU/6yuVmy+F9iMc3l9bl5yXqXLKvjcX8P5jz8qSlPqenH27E67PjRIA2IgKOo12e
+6vq1DBc8IJRrx+H+7gwp2ksmp7sWN0cN0kxsIsNiHfWLTYc0kQCCipBGm6qhucaZ
+E/PXqp3Z5r/DCheUUqNSqn8fG7qqp2/8ogjmXGqeof0VzUS7xsBW
+-----END ENCRYPTED PRIVATE KEY-----"
+        set certificate "-----BEGIN CERTIFICATE-----
+MIICfDCCAgKgAwIBAgIIRuo/kpHRe5EwCgYIKoZIzj0EAwIwgZ0xCzAJBgNVBAYT
+AlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUxETAP
+BgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMMEEZH
+VDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGluZXQu
+Y29tMB4XDTI1MDkwNDExMjQwM1oXDTM1MDkwNTExMjQwM1owgZ0xCzAJBgNVBAYT
+AlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRIwEAYDVQQHDAlTdW5ueXZhbGUxETAP
+BgNVBAoMCEZvcnRpbmV0MRIwEAYDVQQLDAlGb3J0aUdhdGUxGTAXBgNVBAMMEEZH
+VDQwRlRLMjAwOTc1MDgxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGluZXQu
+Y29tMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAExDGTTc0eaa/OYE9LEUF4caFjIw7F
+ZgxX2FVMVxOJ+umJiSJahd9fPwshEDJ5XP/Zoybj5l5XkosYWPfpBc/03tUlPaks
+V2V2jvwhn4D+UxSunNNKWZSnr8Ekdq9CjqZPow0wCzAJBgNVHRMEAjAAMAoGCCqG
+SM49BAMCA2gAMGUCMACAgycu6mH+HjYh/HH9Pl605acJzZNkf7wWw/o/XS5beAQc
+/Airj9UxGj+gFOR9bwIxAIYdXaMzzAvzEXN44mkFpGlkkynFk6L2O4kPgSAsKd9K
+VyGeh6v5Buxo3MqNP/JMLA==
+-----END CERTIFICATE-----"
+        set range global
+        set source factory
+        set last-updated 1756985045
+    next
+end
+config user fortitoken
+    edit "FTKMOB524057FF35"
+        set license "FTMTRIAL0AE475DF"
+    next
+    edit "FTKMOB529798F061"
+        set license "FTMTRIAL0AE475DF"
+    next
+end
+config user local
+    edit "guest"
+        set type password
+        set passwd ENC Q4PQaw6FH9DlVtXcW+h0Qrz6l311HJfwl1iCws2eq4WRId3ZsBSKlN1itc38ZjZ7r7+SaiCXA2Z4KbwY5uMGQ1Q7s6nsURqx6aDauxENHtodDffWpXOfmUswEGpPrg3xr9DQBI9KVDTgvcGjBS5EoWw4BkDmEIW6p+6YWJN9EuOk53yGpliEvU013gLNRxdKR6ZQIw==
+    next
+end
+config user setting
+    set auth-cert "Fortinet_Factory"
+end
+config user group
+    edit "SSO_Guest_Users"
+    next
+    edit "Guest-group"
+        set member "guest"
+    next
+end
+config user device-group
+    edit "Mobile Devices"
+        set member "android-phone" "android-tablet" "blackberry-phone" "blackberry-playbook" "ipad" "iphone" "windows-phone" "windows-tablet"
+        set comment "Phones, tablets, etc."
+    next
+    edit "Network Devices"
+        set member "fortinet-device" "other-network-device" "router-nat-device"
+        set comment "Routers, firewalls, gateways, etc."
+    next
+    edit "Others"
+        set member "gaming-console" "media-streaming"
+        set comment "Other devices."
+    next
+end
+config vpn ssl web host-check-software
+    edit "FortiClient-AV"
+        set guid "C86EC76D-5A4C-40E7-BD94-59358E544D81"
+    next
+    edit "FortiClient-FW"
+        set type fw
+        set guid "528CB157-D384-4593-AAAA-E42DFF111CED"
+    next
+    edit "FortiClient-AV-Vista"
+        set guid "385618A6-2256-708E-3FB9-7E98B93F91F9"
+    next
+    edit "FortiClient-FW-Vista"
+        set type fw
+        set guid "006D9983-6839-71D6-14E6-D7AD47ECD682"
+    next
+    edit "FortiClient-AV-Win7"
+        set guid "71629DC5-BE6F-CCD3-C5A5-014980643264"
+    next
+    edit "AVG-Internet-Security-AV"
+        set guid "17DDD097-36FF-435F-9E1B-52D74245D6BF"
+    next
+    edit "AVG-Internet-Security-FW"
+        set type fw
+        set guid "8DECF618-9569-4340-B34A-D78D28969B66"
+    next
+    edit "AVG-Internet-Security-AV-Vista-Win7"
+        set guid "0C939084-9E57-CBDB-EA61-0B0C7F62AF82"
+    next
+    edit "AVG-Internet-Security-FW-Vista-Win7"
+        set type fw
+        set guid "34A811A1-D438-CA83-C13E-A23981B1E8F9"
+    next
+    edit "CA-Anti-Virus"
+        set guid "17CFD1EA-56CF-40B5-A06B-BD3A27397C93"
+    next
+    edit "CA-Internet-Security-AV"
+        set guid "6B98D35F-BB76-41C0-876B-A50645ED099A"
+    next
+    edit "CA-Internet-Security-FW"
+        set type fw
+        set guid "38102F93-1B6E-4922-90E1-A35D8DC6DAA3"
+    next
+    edit "CA-Internet-Security-AV-Vista-Win7"
+        set guid "3EED0195-0A4B-4EF3-CC4F-4F401BDC245F"
+    next
+    edit "CA-Internet-Security-FW-Vista-Win7"
+        set type fw
+        set guid "06D680B0-4024-4FAB-E710-E675E50F6324"
+    next
+    edit "CA-Personal-Firewall"
+        set type fw
+        set guid "14CB4B80-8E52-45EA-905E-67C1267B4160"
+    next
+    edit "F-Secure-Internet-Security-AV"
+        set guid "E7512ED5-4245-4B4D-AF3A-382D3F313F15"
+    next
+    edit "F-Secure-Internet-Security-FW"
+        set type fw
+        set guid "D4747503-0346-49EB-9262-997542F79BF4"
+    next
+    edit "F-Secure-Internet-Security-AV-Vista-Win7"
+        set guid "15414183-282E-D62C-CA37-EF24860A2F17"
+    next
+    edit "F-Secure-Internet-Security-FW-Vista-Win7"
+        set type fw
+        set guid "2D7AC0A6-6241-D774-E168-461178D9686C"
+    next
+    edit "Kaspersky-AV"
+        set guid "2C4D4BC6-0793-4956-A9F9-E252435469C0"
+    next
+    edit "Kaspersky-FW"
+        set type fw
+        set guid "2C4D4BC6-0793-4956-A9F9-E252435469C0"
+    next
+    edit "Kaspersky-AV-Vista-Win7"
+        set guid "AE1D740B-8F0F-D137-211D-873D44B3F4AE"
+    next
+    edit "Kaspersky-FW-Vista-Win7"
+        set type fw
+        set guid "9626F52E-C560-D06F-0A42-2E08BA60B3D5"
+    next
+    edit "McAfee-Internet-Security-Suite-AV"
+        set guid "84B5EE75-6421-4CDE-A33A-DD43BA9FAD83"
+    next
+    edit "McAfee-Internet-Security-Suite-FW"
+        set type fw
+        set guid "94894B63-8C7F-4050-BDA4-813CA00DA3E8"
+    next
+    edit "McAfee-Internet-Security-Suite-AV-Vista-Win7"
+        set guid "86355677-4064-3EA7-ABB3-1B136EB04637"
+    next
+    edit "McAfee-Internet-Security-Suite-FW-Vista-Win7"
+        set type fw
+        set guid "BE0ED752-0A0B-3FFF-80EC-B2269063014C"
+    next
+    edit "McAfee-Virus-Scan-Enterprise"
+        set guid "918A2B0B-2C60-4016-A4AB-E868DEABF7F0"
+    next
+    edit "Norton-360-2.0-AV"
+        set guid "A5F1BC7C-EA33-4247-961C-0217208396C4"
+    next
+    edit "Norton-360-2.0-FW"
+        set type fw
+        set guid "371C0A40-5A0C-4AD2-A6E5-69C02037FBF3"
+    next
+    edit "Norton-360-3.0-AV"
+        set guid "E10A9785-9598-4754-B552-92431C1C35F8"
+    next
+    edit "Norton-360-3.0-FW"
+        set type fw
+        set guid "7C21A4C9-F61F-4AC4-B722-A6E19C16F220"
+    next
+    edit "Norton-Internet-Security-AV"
+        set guid "E10A9785-9598-4754-B552-92431C1C35F8"
+    next
+    edit "Norton-Internet-Security-FW"
+        set type fw
+        set guid "7C21A4C9-F61F-4AC4-B722-A6E19C16F220"
+    next
+    edit "Norton-Internet-Security-AV-Vista-Win7"
+        set guid "88C95A36-8C3B-2F2C-1B8B-30FCCFDC4855"
+    next
+    edit "Norton-Internet-Security-FW-Vista-Win7"
+        set type fw
+        set guid "B0F2DB13-C654-2E74-30D4-99C9310F0F2E"
+    next
+    edit "Symantec-Endpoint-Protection-AV"
+        set guid "FB06448E-52B8-493A-90F3-E43226D3305C"
+    next
+    edit "Symantec-Endpoint-Protection-FW"
+        set type fw
+        set guid "BE898FE3-CD0B-4014-85A9-03DB9923DDB6"
+    next
+    edit "Symantec-Endpoint-Protection-AV-Vista-Win7"
+        set guid "88C95A36-8C3B-2F2C-1B8B-30FCCFDC4855"
+    next
+    edit "Symantec-Endpoint-Protection-FW-Vista-Win7"
+        set type fw
+        set guid "B0F2DB13-C654-2E74-30D4-99C9310F0F2E"
+    next
+    edit "Panda-Antivirus+Firewall-2008-AV"
+        set guid "EEE2D94A-D4C1-421A-AB2C-2CE8FE51747A"
+    next
+    edit "Panda-Antivirus+Firewall-2008-FW"
+        set type fw
+        set guid "7B090DC0-8905-4BAF-8040-FD98A41C8FB8"
+    next
+    edit "Panda-Internet-Security-AV"
+        set guid "4570FB70-5C9E-47E9-B16C-A3A6A06C4BF0"
+    next
+    edit "Panda-Internet-Security-2006~2007-FW"
+        set type fw
+        set guid "4570FB70-5C9E-47E9-B16C-A3A6A06C4BF0"
+    next
+    edit "Panda-Internet-Security-2008~2009-FW"
+        set type fw
+        set guid "7B090DC0-8905-4BAF-8040-FD98A41C8FB8"
+    next
+    edit "Sophos-Anti-Virus"
+        set guid "3F13C776-3CBE-4DE9-8BF6-09E5183CA2BD"
+    next
+    edit "Sophos-Enpoint-Secuirty-and-Control-FW"
+        set type fw
+        set guid "0786E95E-326A-4524-9691-41EF88FB52EA"
+    next
+    edit "Sophos-Enpoint-Secuirty-and-Control-AV-Vista-Win7"
+        set guid "479CCF92-4960-B3E0-7373-BF453B467D2C"
+    next
+    edit "Sophos-Enpoint-Secuirty-and-Control-FW-Vista-Win7"
+        set type fw
+        set guid "7FA74EB7-030F-B2B8-582C-1670C5953A57"
+    next
+    edit "Trend-Micro-AV"
+        set guid "7D2296BC-32CC-4519-917E-52E652474AF5"
+    next
+    edit "Trend-Micro-FW"
+        set type fw
+        set guid "3E790E9E-6A5D-4303-A7F9-185EC20F3EB6"
+    next
+    edit "Trend-Micro-AV-Vista-Win7"
+        set guid "48929DFC-7A52-A34F-8351-C4DBEDBD9C50"
+    next
+    edit "Trend-Micro-FW-Vista-Win7"
+        set type fw
+        set guid "70A91CD9-303D-A217-A80E-6DEE136EDB2B"
+    next
+    edit "ZoneAlarm-AV"
+        set guid "5D467B10-818C-4CAB-9FF7-6893B5B8F3CF"
+    next
+    edit "ZoneAlarm-FW"
+        set type fw
+        set guid "829BDA32-94B3-44F4-8446-F8FCFF809F8B"
+    next
+    edit "ZoneAlarm-AV-Vista-Win7"
+        set guid "D61596DF-D219-341C-49B3-AD30538CBC5B"
+    next
+    edit "ZoneAlarm-FW-Vista-Win7"
+        set type fw
+        set guid "EE2E17FA-9876-3544-62EC-0405AD5FFB20"
+    next
+    edit "ESET-Smart-Security-AV"
+        set guid "19259FAE-8396-A113-46DB-15B0E7DFA289"
+    next
+    edit "ESET-Smart-Security-FW"
+        set type fw
+        set guid "211E1E8B-C9F9-A04B-6D84-BC85190CE5F2"
+    next
+end
+config vpn ssl web portal
+    edit "full-access"
+        set tunnel-mode enable
+        set ipv6-tunnel-mode enable
+        set web-mode enable
+        set ip-pools "SSLVPN_TUNNEL_ADDR1"
+        set ipv6-pools "SSLVPN_TUNNEL_IPv6_ADDR1"
+    next
+end
+config vpn ssl settings
+    set servercert "Fortinet_Factory"
+    set port 443
+end
+config voip profile
+    edit "default"
+        set comment "Default VoIP profile."
+    next
+    edit "strict"
+        config sip
+            set malformed-request-line discard
+            set malformed-header-via discard
+            set malformed-header-from discard
+            set malformed-header-to discard
+            set malformed-header-call-id discard
+            set malformed-header-cseq discard
+            set malformed-header-rack discard
+            set malformed-header-rseq discard
+            set malformed-header-contact discard
+            set malformed-header-record-route discard
+            set malformed-header-route discard
+            set malformed-header-expires discard
+            set malformed-header-content-type discard
+            set malformed-header-content-length discard
+            set malformed-header-max-forwards discard
+            set malformed-header-allow discard
+            set malformed-header-p-asserted-identity discard
+            set malformed-header-sdp-v discard
+            set malformed-header-sdp-o discard
+            set malformed-header-sdp-s discard
+            set malformed-header-sdp-i discard
+            set malformed-header-sdp-c discard
+            set malformed-header-sdp-b discard
+            set malformed-header-sdp-z discard
+            set malformed-header-sdp-k discard
+            set malformed-header-sdp-a discard
+            set malformed-header-sdp-t discard
+            set malformed-header-sdp-r discard
+            set malformed-header-sdp-m discard
+        end
+    next
+end
+config webfilter profile
+    edit "default"
+        set comment "Default web filtering."
+        set inspection-mode flow-based
+        config ftgd-wf
+            unset options
+            config filters
+                edit 1
+                    set category 2
+                    set action block
+                next
+                edit 2
+                    set category 7
+                    set action block
+                next
+                edit 3
+                    set category 8
+                    set action block
+                next
+                edit 4
+                    set category 9
+                    set action block
+                next
+                edit 5
+                    set category 11
+                    set action block
+                next
+                edit 6
+                    set category 12
+                    set action block
+                next
+                edit 7
+                    set category 13
+                    set action block
+                next
+                edit 8
+                    set category 14
+                    set action block
+                next
+                edit 9
+                    set category 15
+                    set action block
+                next
+                edit 10
+                    set category 16
+                    set action block
+                next
+                edit 11
+                    set action block
+                next
+                edit 12
+                    set category 57
+                    set action block
+                next
+                edit 13
+                    set category 63
+                    set action block
+                next
+                edit 14
+                    set category 64
+                    set action block
+                next
+                edit 15
+                    set category 65
+                    set action block
+                next
+                edit 16
+                    set category 66
+                    set action block
+                next
+                edit 17
+                    set category 67
+                    set action block
+                next
+                edit 18
+                    set category 26
+                    set action block
+                next
+                edit 19
+                    set category 61
+                    set action block
+                next
+                edit 20
+                    set category 86
+                    set action block
+                next
+                edit 21
+                    set category 88
+                    set action block
+                next
+                edit 22
+                    set category 90
+                    set action block
+                next
+                edit 23
+                    set category 91
+                    set action block
+                next
+            end
+        end
+    next
+    edit "sniffer-profile"
+        set comment "Monitor web traffic."
+        set inspection-mode flow-based
+        config ftgd-wf
+            config filters
+                edit 1
+                next
+                edit 2
+                    set category 1
+                next
+                edit 3
+                    set category 2
+                next
+                edit 4
+                    set category 3
+                next
+                edit 5
+                    set category 4
+                next
+                edit 6
+                    set category 5
+                next
+                edit 7
+                    set category 6
+                next
+                edit 8
+                    set category 7
+                next
+                edit 9
+                    set category 8
+                next
+                edit 10
+                    set category 9
+                next
+                edit 11
+                    set category 11
+                next
+                edit 12
+                    set category 12
+                next
+                edit 13
+                    set category 13
+                next
+                edit 14
+                    set category 14
+                next
+                edit 15
+                    set category 15
+                next
+                edit 16
+                    set category 16
+                next
+                edit 17
+                    set category 17
+                next
+                edit 18
+                    set category 18
+                next
+                edit 19
+                    set category 19
+                next
+                edit 20
+                    set category 20
+                next
+                edit 21
+                    set category 23
+                next
+                edit 22
+                    set category 24
+                next
+                edit 23
+                    set category 25
+                next
+                edit 24
+                    set category 26
+                next
+                edit 25
+                    set category 28
+                next
+                edit 26
+                    set category 29
+                next
+                edit 27
+                    set category 30
+                next
+                edit 28
+                    set category 31
+                next
+                edit 29
+                    set category 33
+                next
+                edit 30
+                    set category 34
+                next
+                edit 31
+                    set category 35
+                next
+                edit 32
+                    set category 36
+                next
+                edit 33
+                    set category 37
+                next
+                edit 34
+                    set category 38
+                next
+                edit 35
+                    set category 39
+                next
+                edit 36
+                    set category 40
+                next
+                edit 37
+                    set category 41
+                next
+                edit 38
+                    set category 42
+                next
+                edit 39
+                    set category 43
+                next
+                edit 40
+                    set category 44
+                next
+                edit 41
+                    set category 46
+                next
+                edit 42
+                    set category 47
+                next
+                edit 43
+                    set category 48
+                next
+                edit 44
+                    set category 49
+                next
+                edit 45
+                    set category 50
+                next
+                edit 46
+                    set category 51
+                next
+                edit 47
+                    set category 52
+                next
+                edit 48
+                    set category 53
+                next
+                edit 49
+                    set category 54
+                next
+                edit 50
+                    set category 55
+                next
+                edit 51
+                    set category 56
+                next
+                edit 52
+                    set category 57
+                next
+                edit 53
+                    set category 58
+                next
+                edit 54
+                    set category 59
+                next
+                edit 55
+                    set category 61
+                next
+                edit 56
+                    set category 62
+                next
+                edit 57
+                    set category 63
+                next
+                edit 58
+                    set category 64
+                next
+                edit 59
+                    set category 65
+                next
+                edit 60
+                    set category 66
+                next
+                edit 61
+                    set category 67
+                next
+                edit 62
+                    set category 68
+                next
+                edit 63
+                    set category 69
+                next
+                edit 64
+                    set category 70
+                next
+                edit 65
+                    set category 71
+                next
+                edit 66
+                    set category 72
+                next
+                edit 67
+                    set category 75
+                next
+                edit 68
+                    set category 76
+                next
+                edit 69
+                    set category 77
+                next
+                edit 70
+                    set category 78
+                next
+                edit 71
+                    set category 79
+                next
+                edit 72
+                    set category 80
+                next
+                edit 73
+                    set category 81
+                next
+                edit 74
+                    set category 82
+                next
+                edit 75
+                    set category 83
+                next
+                edit 76
+                    set category 84
+                next
+                edit 77
+                    set category 85
+                next
+                edit 78
+                    set category 86
+                next
+                edit 79
+                    set category 87
+                next
+                edit 80
+                    set category 88
+                next
+                edit 81
+                    set category 89
+                next
+                edit 82
+                    set category 90
+                next
+                edit 83
+                    set category 91
+                next
+                edit 84
+                    set category 92
+                next
+                edit 85
+                    set category 93
+                next
+                edit 86
+                    set category 94
+                next
+                edit 87
+                    set category 95
+                next
+            end
+        end
+    next
+    edit "wifi-default"
+        set comment "Default configuration for offloading WiFi traffic."
+        set inspection-mode flow-based
+        set options block-invalid-url
+        config ftgd-wf
+            unset options
+            config filters
+                edit 1
+                next
+                edit 2
+                    set category 2
+                    set action block
+                next
+                edit 3
+                    set category 7
+                    set action block
+                next
+                edit 4
+                    set category 8
+                    set action block
+                next
+                edit 5
+                    set category 9
+                    set action block
+                next
+                edit 6
+                    set category 11
+                    set action block
+                next
+                edit 7
+                    set category 12
+                    set action block
+                next
+                edit 8
+                    set category 13
+                    set action block
+                next
+                edit 9
+                    set category 14
+                    set action block
+                next
+                edit 10
+                    set category 15
+                    set action block
+                next
+                edit 11
+                    set category 16
+                    set action block
+                next
+                edit 12
+                    set category 26
+                    set action block
+                next
+                edit 13
+                    set category 57
+                    set action block
+                next
+                edit 14
+                    set category 61
+                    set action block
+                next
+                edit 15
+                    set category 63
+                    set action block
+                next
+                edit 16
+                    set category 64
+                    set action block
+                next
+                edit 17
+                    set category 65
+                    set action block
+                next
+                edit 18
+                    set category 66
+                    set action block
+                next
+                edit 19
+                    set category 67
+                    set action block
+                next
+                edit 20
+                    set category 86
+                    set action block
+                next
+                edit 21
+                    set category 88
+                    set action block
+                next
+                edit 22
+                    set category 90
+                    set action block
+                next
+                edit 23
+                    set category 91
+                    set action block
+                next
+            end
+        end
+    next
+    edit "monitor-all"
+        set comment "Monitor and log all visited URLs, flow-based."
+        set inspection-mode flow-based
+        config ftgd-wf
+            unset options
+            config filters
+                edit 1
+                    set category 1
+                next
+                edit 2
+                    set category 3
+                next
+                edit 3
+                    set category 4
+                next
+                edit 4
+                    set category 5
+                next
+                edit 5
+                    set category 6
+                next
+                edit 6
+                    set category 12
+                next
+                edit 7
+                    set category 59
+                next
+                edit 8
+                    set category 62
+                next
+                edit 9
+                    set category 83
+                next
+                edit 10
+                    set category 2
+                next
+                edit 11
+                    set category 7
+                next
+                edit 12
+                    set category 8
+                next
+                edit 13
+                    set category 9
+                next
+                edit 14
+                    set category 11
+                next
+                edit 15
+                    set category 13
+                next
+                edit 16
+                    set category 14
+                next
+                edit 17
+                    set category 15
+                next
+                edit 18
+                    set category 16
+                next
+                edit 19
+                    set category 57
+                next
+                edit 20
+                    set category 63
+                next
+                edit 21
+                    set category 64
+                next
+                edit 22
+                    set category 65
+                next
+                edit 23
+                    set category 66
+                next
+                edit 24
+                    set category 67
+                next
+                edit 25
+                    set category 19
+                next
+                edit 26
+                    set category 24
+                next
+                edit 27
+                    set category 25
+                next
+                edit 28
+                    set category 72
+                next
+                edit 29
+                    set category 75
+                next
+                edit 30
+                    set category 76
+                next
+                edit 31
+                    set category 26
+                next
+                edit 32
+                    set category 61
+                next
+                edit 33
+                    set category 86
+                next
+                edit 34
+                    set category 17
+                next
+                edit 35
+                    set category 18
+                next
+                edit 36
+                    set category 20
+                next
+                edit 37
+                    set category 23
+                next
+                edit 38
+                    set category 28
+                next
+                edit 39
+                    set category 29
+                next
+                edit 40
+                    set category 30
+                next
+                edit 41
+                    set category 33
+                next
+                edit 42
+                    set category 34
+                next
+                edit 43
+                    set category 35
+                next
+                edit 44
+                    set category 36
+                next
+                edit 45
+                    set category 37
+                next
+                edit 46
+                    set category 38
+                next
+                edit 47
+                    set category 39
+                next
+                edit 48
+                    set category 40
+                next
+                edit 49
+                    set category 42
+                next
+                edit 50
+                    set category 44
+                next
+                edit 51
+                    set category 46
+                next
+                edit 52
+                    set category 47
+                next
+                edit 53
+                    set category 48
+                next
+                edit 54
+                    set category 54
+                next
+                edit 55
+                    set category 55
+                next
+                edit 56
+                    set category 58
+                next
+                edit 57
+                    set category 68
+                next
+                edit 58
+                    set category 69
+                next
+                edit 59
+                    set category 70
+                next
+                edit 60
+                    set category 71
+                next
+                edit 61
+                    set category 77
+                next
+                edit 62
+                    set category 78
+                next
+                edit 63
+                    set category 79
+                next
+                edit 64
+                    set category 80
+                next
+                edit 65
+                    set category 82
+                next
+                edit 66
+                    set category 85
+                next
+                edit 67
+                    set category 87
+                next
+                edit 68
+                    set category 31
+                next
+                edit 69
+                    set category 41
+                next
+                edit 70
+                    set category 43
+                next
+                edit 71
+                    set category 49
+                next
+                edit 72
+                    set category 50
+                next
+                edit 73
+                    set category 51
+                next
+                edit 74
+                    set category 52
+                next
+                edit 75
+                    set category 53
+                next
+                edit 76
+                    set category 56
+                next
+                edit 77
+                    set category 81
+                next
+                edit 78
+                    set category 84
+                next
+                edit 79
+                next
+                edit 80
+                    set category 88
+                next
+                edit 81
+                    set category 89
+                next
+                edit 82
+                    set category 90
+                next
+                edit 83
+                    set category 91
+                next
+                edit 84
+                    set category 92
+                next
+                edit 85
+                    set category 93
+                next
+                edit 86
+                    set category 94
+                next
+                edit 87
+                    set category 95
+                next
+            end
+        end
+        set log-all-url enable
+        set web-content-log disable
+        set web-filter-activex-log disable
+        set web-filter-command-block-log disable
+        set web-filter-cookie-log disable
+        set web-filter-applet-log disable
+        set web-filter-jscript-log disable
+        set web-filter-js-log disable
+        set web-filter-vbs-log disable
+        set web-filter-unknown-log disable
+        set web-filter-referer-log disable
+        set web-filter-cookie-removal-log disable
+        set web-url-log disable
+        set web-invalid-domain-log disable
+        set web-ftgd-err-log disable
+        set web-ftgd-quota-usage disable
+    next
+end
+config webfilter search-engine
+    edit "google"
+        set hostname ".*\\.google\\..*"
+        set url "^\\/((custom|search|images|videosearch|webhp)\\?)"
+        set query "q="
+        set safesearch url
+        set safesearch-str "&safe=active"
+    next
+    edit "yahoo"
+        set hostname ".*\\.yahoo\\..*"
+        set url "^\\/search(\\/video|\\/images){0,1}(\\?|;)"
+        set query "p="
+        set safesearch url
+        set safesearch-str "&vm=r"
+    next
+    edit "bing"
+        set hostname ".*\\.bing\\..*"
+        set url "^(\\/images|\\/videos)?(\\/search|\\/async|\\/asyncv2)\\?"
+        set query "q="
+        set safesearch header
+    next
+    edit "yandex"
+        set hostname "yandex\\..*"
+        set url "^\\/((yand|images\\/|video\\/)(search)|search\\/)\\?"
+        set query "text="
+        set safesearch url
+        set safesearch-str "&family=yes"
+    next
+    edit "youtube"
+        set hostname ".*youtube.*"
+        set safesearch header
+    next
+    edit "baidu"
+        set hostname ".*\\.baidu\\.com"
+        set url "^\\/s?\\?"
+        set query "wd="
+    next
+    edit "baidu2"
+        set hostname ".*\\.baidu\\.com"
+        set url "^\\/(ns|q|m|i|v)\\?"
+        set query "word="
+    next
+    edit "baidu3"
+        set hostname "tieba\\.baidu\\.com"
+        set url "^\\/f\\?"
+        set query "kw="
+    next
+end
+config dnsfilter profile
+    edit "default"
+        set comment "Default dns filtering."
+        config ftgd-dns
+            config filters
+                edit 1
+                    set category 2
+                next
+                edit 2
+                    set category 7
+                next
+                edit 3
+                    set category 8
+                next
+                edit 4
+                    set category 9
+                next
+                edit 5
+                    set category 11
+                next
+                edit 6
+                    set category 12
+                next
+                edit 7
+                    set category 13
+                next
+                edit 8
+                    set category 14
+                next
+                edit 9
+                    set category 15
+                next
+                edit 10
+                    set category 16
+                next
+                edit 11
+                next
+                edit 12
+                    set category 57
+                next
+                edit 13
+                    set category 63
+                next
+                edit 14
+                    set category 64
+                next
+                edit 15
+                    set category 65
+                next
+                edit 16
+                    set category 66
+                next
+                edit 17
+                    set category 67
+                next
+                edit 18
+                    set category 26
+                    set action block
+                next
+                edit 19
+                    set category 61
+                    set action block
+                next
+                edit 20
+                    set category 86
+                    set action block
+                next
+                edit 21
+                    set category 88
+                    set action block
+                next
+                edit 22
+                    set category 90
+                    set action block
+                next
+                edit 23
+                    set category 91
+                    set action block
+                next
+            end
+        end
+        set block-botnet enable
+    next
+end
+config antivirus settings
+    set grayware enable
+end
+config antivirus profile
+    edit "default"
+        set comment "Scan files and block viruses."
+        config http
+            set options scan
+        end
+        config ftp
+            set options scan
+        end
+        config imap
+            set options scan
+            set executables virus
+        end
+        config pop3
+            set options scan
+            set executables virus
+        end
+        config smtp
+            set options scan
+            set executables virus
+        end
+    next
+    edit "sniffer-profile"
+        set comment "Scan files and monitor viruses."
+        config http
+            set options scan
+        end
+        config ftp
+            set options scan
+        end
+        config imap
+            set options scan
+            set executables virus
+        end
+        config pop3
+            set options scan
+            set executables virus
+        end
+        config smtp
+            set options scan
+            set executables virus
+        end
+    next
+    edit "wifi-default"
+        set comment "Default configuration for offloading WiFi traffic."
+        config http
+            set options scan
+        end
+        config ftp
+            set options scan
+        end
+        config imap
+            set options scan
+            set executables virus
+        end
+        config pop3
+            set options scan
+            set executables virus
+        end
+        config smtp
+            set options scan
+            set executables virus
+        end
+    next
+end
+config spamfilter profile
+    edit "sniffer-profile"
+        set comment "Malware and phishing URL monitoring."
+        set flow-based enable
+    next
+    edit "default"
+        set comment "Malware and phishing URL filtering."
+    next
+end
+config firewall schedule recurring
+    edit "always"
+        set day sunday monday tuesday wednesday thursday friday saturday
+    next
+    edit "none"
+    next
+end
+config firewall profile-protocol-options
+    edit "default"
+        set comment "All default services."
+        config http
+            set ports 80
+            unset options
+            unset post-lang
+        end
+        config ftp
+            set ports 21
+            set options splice
+        end
+        config imap
+            set ports 143
+            set options fragmail
+        end
+        config mapi
+            set ports 135
+            set options fragmail
+        end
+        config pop3
+            set ports 110
+            set options fragmail
+        end
+        config smtp
+            set ports 25
+            set options fragmail splice
+        end
+        config nntp
+            set ports 119
+            set options splice
+        end
+        config dns
+            set ports 53
+        end
+    next
+end
+config firewall ssl-ssh-profile
+    edit "deep-inspection"
+        set comment "Read-only deep inspection profile."
+        config https
+            set ports 443
+        end
+        config ftps
+            set ports 990
+        end
+        config imaps
+            set ports 993
+        end
+        config pop3s
+            set ports 995
+        end
+        config smtps
+            set ports 465
+        end
+        config ssh
+            set ports 22
+        end
+        config ssl-exempt
+            edit 1
+                set fortiguard-category 31
+            next
+            edit 2
+                set fortiguard-category 33
+            next
+            edit 3
+                set type wildcard-fqdn
+                set wildcard-fqdn "adobe"
+            next
+            edit 4
+                set type wildcard-fqdn
+                set wildcard-fqdn "Adobe Login"
+            next
+            edit 5
+                set type wildcard-fqdn
+                set wildcard-fqdn "android"
+            next
+            edit 6
+                set type wildcard-fqdn
+                set wildcard-fqdn "apple"
+            next
+            edit 7
+                set type wildcard-fqdn
+                set wildcard-fqdn "appstore"
+            next
+            edit 8
+                set type wildcard-fqdn
+                set wildcard-fqdn "auth.gfx.ms"
+            next
+            edit 9
+                set type wildcard-fqdn
+                set wildcard-fqdn "citrix"
+            next
+            edit 10
+                set type wildcard-fqdn
+                set wildcard-fqdn "dropbox.com"
+            next
+            edit 11
+                set type wildcard-fqdn
+                set wildcard-fqdn "eease"
+            next
+            edit 12
+                set type wildcard-fqdn
+                set wildcard-fqdn "firefox update server"
+            next
+            edit 13
+                set type wildcard-fqdn
+                set wildcard-fqdn "fortinet"
+            next
+            edit 14
+                set type wildcard-fqdn
+                set wildcard-fqdn "googleapis.com"
+            next
+            edit 15
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-drive"
+            next
+            edit 16
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-play2"
+            next
+            edit 17
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-play3"
+            next
+            edit 18
+                set type wildcard-fqdn
+                set wildcard-fqdn "Gotomeeting"
+            next
+            edit 19
+                set type wildcard-fqdn
+                set wildcard-fqdn "icloud"
+            next
+            edit 20
+                set type wildcard-fqdn
+                set wildcard-fqdn "itunes"
+            next
+            edit 21
+                set type wildcard-fqdn
+                set wildcard-fqdn "microsoft"
+            next
+            edit 22
+                set type wildcard-fqdn
+                set wildcard-fqdn "skype"
+            next
+            edit 23
+                set type wildcard-fqdn
+                set wildcard-fqdn "softwareupdate.vmware.com"
+            next
+            edit 24
+                set type wildcard-fqdn
+                set wildcard-fqdn "verisign"
+            next
+            edit 25
+                set type wildcard-fqdn
+                set wildcard-fqdn "Windows update 2"
+            next
+            edit 26
+                set type wildcard-fqdn
+                set wildcard-fqdn "live.com"
+            next
+            edit 27
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-play"
+            next
+            edit 28
+                set type wildcard-fqdn
+                set wildcard-fqdn "update.microsoft.com"
+            next
+            edit 29
+                set type wildcard-fqdn
+                set wildcard-fqdn "swscan.apple.com"
+            next
+            edit 30
+                set type wildcard-fqdn
+                set wildcard-fqdn "autoupdate.opera.com"
+            next
+        end
+    next
+    edit "custom-deep-inspection"
+        set comment "Customizable deep inspection profile."
+        config https
+            set ports 443
+        end
+        config ftps
+            set ports 990
+        end
+        config imaps
+            set ports 993
+        end
+        config pop3s
+            set ports 995
+        end
+        config smtps
+            set ports 465
+        end
+        config ssh
+            set ports 22
+        end
+        config ssl-exempt
+            edit 1
+                set fortiguard-category 31
+            next
+            edit 2
+                set fortiguard-category 33
+            next
+            edit 3
+                set type wildcard-fqdn
+                set wildcard-fqdn "adobe"
+            next
+            edit 4
+                set type wildcard-fqdn
+                set wildcard-fqdn "Adobe Login"
+            next
+            edit 5
+                set type wildcard-fqdn
+                set wildcard-fqdn "android"
+            next
+            edit 6
+                set type wildcard-fqdn
+                set wildcard-fqdn "apple"
+            next
+            edit 7
+                set type wildcard-fqdn
+                set wildcard-fqdn "appstore"
+            next
+            edit 8
+                set type wildcard-fqdn
+                set wildcard-fqdn "auth.gfx.ms"
+            next
+            edit 9
+                set type wildcard-fqdn
+                set wildcard-fqdn "citrix"
+            next
+            edit 10
+                set type wildcard-fqdn
+                set wildcard-fqdn "dropbox.com"
+            next
+            edit 11
+                set type wildcard-fqdn
+                set wildcard-fqdn "eease"
+            next
+            edit 12
+                set type wildcard-fqdn
+                set wildcard-fqdn "firefox update server"
+            next
+            edit 13
+                set type wildcard-fqdn
+                set wildcard-fqdn "fortinet"
+            next
+            edit 14
+                set type wildcard-fqdn
+                set wildcard-fqdn "googleapis.com"
+            next
+            edit 15
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-drive"
+            next
+            edit 16
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-play2"
+            next
+            edit 17
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-play3"
+            next
+            edit 18
+                set type wildcard-fqdn
+                set wildcard-fqdn "Gotomeeting"
+            next
+            edit 19
+                set type wildcard-fqdn
+                set wildcard-fqdn "icloud"
+            next
+            edit 20
+                set type wildcard-fqdn
+                set wildcard-fqdn "itunes"
+            next
+            edit 21
+                set type wildcard-fqdn
+                set wildcard-fqdn "microsoft"
+            next
+            edit 22
+                set type wildcard-fqdn
+                set wildcard-fqdn "skype"
+            next
+            edit 23
+                set type wildcard-fqdn
+                set wildcard-fqdn "softwareupdate.vmware.com"
+            next
+            edit 24
+                set type wildcard-fqdn
+                set wildcard-fqdn "verisign"
+            next
+            edit 25
+                set type wildcard-fqdn
+                set wildcard-fqdn "Windows update 2"
+            next
+            edit 26
+                set type wildcard-fqdn
+                set wildcard-fqdn "live.com"
+            next
+            edit 27
+                set type wildcard-fqdn
+                set wildcard-fqdn "google-play"
+            next
+            edit 28
+                set type wildcard-fqdn
+                set wildcard-fqdn "update.microsoft.com"
+            next
+            edit 29
+                set type wildcard-fqdn
+                set wildcard-fqdn "swscan.apple.com"
+            next
+            edit 30
+                set type wildcard-fqdn
+                set wildcard-fqdn "autoupdate.opera.com"
+            next
+        end
+    next
+    edit "certificate-inspection"
+        set comment "Read-only SSL handshake inspection profile."
+        config https
+            set ports 443
+            set status certificate-inspection
+        end
+        config ftps
+            set status disable
+        end
+        config imaps
+            set status disable
+        end
+        config pop3s
+            set status disable
+        end
+        config smtps
+            set status disable
+        end
+        config ssh
+            set ports 22
+            set status disable
+        end
+    next
+end
+config waf profile
+    edit "default"
+        config signature
+            config main-class 100000000
+                set action block
+                set severity high
+            end
+            config main-class 20000000
+            end
+            config main-class 30000000
+                set status enable
+                set action block
+                set severity high
+            end
+            config main-class 40000000
+            end
+            config main-class 50000000
+                set status enable
+                set action block
+                set severity high
+            end
+            config main-class 60000000
+            end
+            config main-class 70000000
+                set status enable
+                set action block
+                set severity high
+            end
+            config main-class 80000000
+                set status enable
+                set severity low
+            end
+            config main-class 110000000
+                set status enable
+                set severity high
+            end
+            config main-class 90000000
+                set status enable
+                set action block
+                set severity high
+            end
+            set disabled-signature 80080005 80200001 60030001 60120001 80080003 90410001 90410002
+        end
+        config constraint
+            config header-length
+                set status enable
+                set log enable
+                set severity low
+            end
+            config content-length
+                set status enable
+                set log enable
+                set severity low
+            end
+            config param-length
+                set status enable
+                set log enable
+                set severity low
+            end
+            config line-length
+                set status enable
+                set log enable
+                set severity low
+            end
+            config url-param-length
+                set status enable
+                set log enable
+                set severity low
+            end
+            config version
+                set log enable
+            end
+            config method
+                set action block
+                set log enable
+            end
+            config hostname
+                set action block
+                set log enable
+            end
+            config malformed
+                set log enable
+            end
+            config max-cookie
+                set status enable
+                set log enable
+                set severity low
+            end
+            config max-header-line
+                set status enable
+                set log enable
+                set severity low
+            end
+            config max-url-param
+                set status enable
+                set log enable
+                set severity low
+            end
+            config max-range-segment
+                set status enable
+                set log enable
+                set severity high
+            end
+        end
+    next
+end
+config firewall policy
+    edit 1
+        set uuid b1120c88-8981-51f0-9287-5fa9d8423737
+        set srcintf "lan"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat enable
+    next
+    edit 2
+        set name "VLAN1-to-internet"
+        set uuid 780065c4-8987-51f0-39b0-0e54e3997941
+        set srcintf "VLAN1"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set fsso disable
+        set nat enable
+    next
+    edit 3
+        set name "VLAN10"
+        set uuid d96186f4-8987-51f0-8368-d50d9f4054e6
+        set srcintf "VLAN10"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set fsso disable
+        set nat enable
+    next
+    edit 4
+        set name "VLAN30"
+        set uuid e6b19bc8-8987-51f0-2e5a-8de49894939e
+        set srcintf "VLAN30"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set fsso disable
+        set nat enable
+    next
+    edit 5
+        set name "VLAN100"
+        set uuid f1ae251e-8987-51f0-31e5-442e13ee4777
+        set srcintf "VLAN100"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set fsso disable
+        set nat enable
+    next
+    edit 6
+        set name "VLAN200"
+        set uuid fb4d8dee-8987-51f0-7326-d5149d8b5b23
+        set srcintf "VLAN200"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set fsso disable
+        set nat enable
+    next
+end
+config firewall ssh local-key
+    edit "Fortinet_SSH_RSA2048"
+        set password ENC ptgL7QFmxAzhR/Yh8YixSIMSHEQX29d7v4A6UsPbHpTl5XbjxbQj0u3LuZB536ccDnQT85OlIfZ5+nXVGRFOuhdQohLPWSz7iV10QdHDh8nWKp7L6YpWKs8aY5By84bEUM805xOmgOp0YtdHuhyim5Y5jgcQA1Z5bLWsdg58HcmuyxQm3T2gWeYpgMjK+oF6xRFqTg==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABBsMGA8I1
+VjwfWbU0OOp7EgAAAAEAAAAAEAAAEXAAAAB3NzaC1yc2EAAAADAQABAAABAQDdT3Jt6StV
+dBw3+fPAoLv3KS1w1UVvquqG5qwUP1absaybieBoWGhcU/5xa0dN7DDXMzAlAc+bn3ecU3
+6K4Q2CoJjHDCQkgtmL/R8acO1mGEoA2RT9zoKgq7pr+BIVJIsmJIipUvRbY2FcfDK2CJr3
+QMXgEKpeQcxW2gJrtIHuS/T4eSqVGVHS61N/mOUYaQPM8gBScrcm4DtW2AQLsMP6S5ti2v
+ZN0uZA3gHKfRmgbNfO37nsIN4DC2dC+exuLkOFdaprhWGYXGWr3DjcHxGhPWdeVrB1Fcwz
+22PsDbcKBXx6bEfgJmRtGIm+NCe5tFLO3v5ARdw1G8UhirlD9iZDAAADwMYjV1rSNqVLgB
+I79wKj8zYjlOlQG+/65FoSAequfJvAp54DYWNHTrEWEr8aeeouljc58Z4x2YzcpCH5Hewa
+Bmw7gquH9x6Dtz0CsxqdkZ1/FkCV5O5NxsziPv5dnE2HILzi+lzydzRkqTyO7UskkjehgZ
+MldWjZ6jL+5QrbHXsaBdZ78zF92a05Bbx2m73pOzRtTHBHjvKbXGnvEpazZWrwfoalUcAU
+4fDTFoERrQSThQtBdXqxlIj5dC2/YcjgdzHXUIliPIwvfJGJ8cZ03HQ185Nzrpav1lvGIj
+dGFeMZegy14ZmaCugF7dgx74YY9CYbgtMrhcmPt7b79lku7eRgds3LAxRYdzkSDQs+It9l
+us5sfoh5NGa7q6Gu+eKTtK4KpPBoO3skJ4RQY1pI68dO+x6gmf34Ijjsw2veDkt7aXzb6W
+uzqyhnYtZwWkeTXgPlwhvuOGcRbEdPaxtS7UK/i8vwXGVmiEJMyuTplupsYd/+0XdC1zyH
+LfEi0djNM7ys1bb4Jo8KC5v8i32aMbOBONL62E01hFcerWXL7pyWYyyMv9h/sk3tUFnnju
+1C+Sr4puRRySNvPkrRTxXyZCnzmhDnFhabszgLAfQFFPbT1nnks0OaWclqm9f8g4v3zGgg
+Bybcix3EaBQJRuyp5XgGAwNJR7KAS4VSkZWAzKoCFKIVSjX2CHD7OKEGgaudZXaGSq4zPW
+r7hy+SUaSLjpfG5uOkH71j750NIe4JOfZmo8qwFcyaAqaNea7xwswbx5KRG72hvEihR4ko
+dTdpBraF/gmXf37IuKyAVH1d72pcGRfi6nwANrKSFRa/+20hJ+sVaeLJXhbVaPIqtcxTuq
+97QSUtmQdJFKBrkyVrzJJcnF2xRTeoCpozrczXdLHUGuCSIcg3ohdsBkLJc4rOMKXAftvQ
+EZCbVq2r5MCJgjXCf731y1TieOganMzrLEPG9Ko3uZOSbb48WdnZx4zFgarLnviXIoCNLG
+KhWBwh7WrVXZYkpCWFiQpmdk1HPC4U3fRl5VWhgEGiNmPYfyW1i17xdLPdrbUKu6QwUqk4
+y1/yhpIIzm3OlUxqgdm8Rlr+S/Yd427j1tdTuJC02mg/SikMzvdB3BAqtEp7HvyaU8t76R
+Kink3ZPJV3WB0vIhH5XImnkfcopepbvarU0ymsh+ToiogDlDXKB9a9qp3kVGmlPofs0PXF
+PwZ0uqD/giNHIQpTUHMHAwbrsbP+P5LYBaG+CANSXI49chO6jPMibXVQOocMKsbHtZdSpa
+4g5bOidw==
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDdT3Jt6StVdBw3+fPAoLv3KS1w1UVvquqG5qwUP1absaybieBoWGhcU/5xa0dN7DDXMzAlAc+bn3ecU36K4Q2CoJjHDCQkgtmL/R8acO1mGEoA2RT9zoKgq7pr+BIVJIsmJIipUvRbY2FcfDK2CJr3QMXgEKpeQcxW2gJrtIHuS/T4eSqVGVHS61N/mOUYaQPM8gBScrcm4DtW2AQLsMP6S5ti2vZN0uZA3gHKfRmgbNfO37nsIN4DC2dC+exuLkOFdaprhWGYXGWr3DjcHxGhPWdeVrB1Fcwz22PsDbcKBXx6bEfgJmRtGIm+NCe5tFLO3v5ARdw1G8UhirlD9iZD"
+        set source built-in
+    next
+    edit "Fortinet_SSH_DSA1024"
+        set password ENC 5bJU3+xO28pFGU7w/PxaUpJkPHNDyR+G9w39iyEsIvxhAirNQjolIxCwO1q0hJKKo6XUpdH98Q/BYVYDy5GaFztd5woWYbQnCcveVsszFY7QIzS9ww/tpLb2ytR4dPYSdcuAk7aJMxzWgr2bVA/s9Srauzc7zXmVDt0Nx12redFq6bwcXgpzs7ggnJMNSoJ1hrYOOA==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCU2Q+HXr
+isV86KZSoVQ9k2AAAAEAAAAAEAAAGyAAAAB3NzaC1kc3MAAACBAInvGZHmekwtcxaEQ3Cz
+jG0ID/D2oNO8IuoLEsQkMqB9S5wFpL4PRmWlOdhB4eqWDlmPp7UUNie1g0Ws3OWXztm8vO
+txzX7/wG+2N4riukWTtL4gnKm76VAfZQ/TJJogij3CPw8Efp9fu9tGsWGlXxxvZ3gRKtUk
+dABiIjoMduEPAAAAFQCQlbhiTI5IUBYmQvbOJJgKLCR+8QAAAIEAhy+MuMwae4uG4KTrqa
+DyO0x33s9bnTZx3fn4g3BDK1BX1dmjSxtjMgvSGT1R0svx7x02Rin2yzGqLp7CxpK5+6kk
+C1yHtbrxzmWeNKxIq+2uqX50pSyVRXbrYAhGy74GICejiEcvuLzNpVv121B2CVZQ9zDc2d
+9K3DKlNLY+0EQAAACAVm1i3lL61BOz9dMPRSluqiRvt0m8Brky+Tn7Ysk1e0FCvhwnqvpQ
+h2xs9oSUwfbraDQkQIPKj+w6eMYqGFdOuZLRZ9oqer02CFvJRQbCZZ/5V/M2d5O9ewB7nv
+COoEch0Hy6XikNBLn9eFZLMBd/k1m3/KR/ZBKAw144gdeixU0AAAHgszGW/d96bY0hGSKV
+hb4cFi9U0vDryF9mnM4PZdm97hzI3HP3elfhLB//rBVc/D9/+FKhm4tr+EykXduQUUvOoR
+9nh5L9p561vlW6y8MbiF5JVCzZmf1N5QtHH/CwQFm5s5qsJcEn5frI7olYTHp14y+18D8d
+prqqI+h2+349g1X5Klzdh+oLbD1tJhTUhKCUEh3E5O9Ft/DZfm09c60NEszQd+NUa0G0UQ
+PmI7mcN/RtEG9PvVlns1VU9jJ9nMhXWftM+arkBRnJG25b8UKbNfY5NelSkwrk3bCA+vc7
+uh7yeuuRCsfYpOc9L3zzJT643kKi9KOCTt0+IzooWGQUquDO1ja9oZXwIgp56oirvbq9FG
+7RxpmvWkNGK3U/r5mUo26bt3dPOrRlG6ac/q4oA2i+ZKWu7WEUM+XTeo6xzFc/719KsYq8
+wqMeBtlZWbh29wOydmAy/iWdJ0gwbCDeriJxoQESVyNN1oeEfiZM332rIQ/DBhSlutePRC
+/wjDT01x9H/afv31qmvrn+toNcUsEC1VQPPLpwmaLw+Ksan6xryPjfH2/zu9pdVCU3kkSH
+9BiZ8YyehNWH/ctmRFbLD1fIyLoQcGf+HgE07JpSpC1LMfst7xNQCLbK6UOymSti
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ssh-dss AAAAB3NzaC1kc3MAAACBAInvGZHmekwtcxaEQ3CzjG0ID/D2oNO8IuoLEsQkMqB9S5wFpL4PRmWlOdhB4eqWDlmPp7UUNie1g0Ws3OWXztm8vOtxzX7/wG+2N4riukWTtL4gnKm76VAfZQ/TJJogij3CPw8Efp9fu9tGsWGlXxxvZ3gRKtUkdABiIjoMduEPAAAAFQCQlbhiTI5IUBYmQvbOJJgKLCR+8QAAAIEAhy+MuMwae4uG4KTrqaDyO0x33s9bnTZx3fn4g3BDK1BX1dmjSxtjMgvSGT1R0svx7x02Rin2yzGqLp7CxpK5+6kkC1yHtbrxzmWeNKxIq+2uqX50pSyVRXbrYAhGy74GICejiEcvuLzNpVv121B2CVZQ9zDc2d9K3DKlNLY+0EQAAACAVm1i3lL61BOz9dMPRSluqiRvt0m8Brky+Tn7Ysk1e0FCvhwnqvpQh2xs9oSUwfbraDQkQIPKj+w6eMYqGFdOuZLRZ9oqer02CFvJRQbCZZ/5V/M2d5O9ewB7nvCOoEch0Hy6XikNBLn9eFZLMBd/k1m3/KR/ZBKAw144gdeixU0="
+        set source built-in
+    next
+    edit "Fortinet_SSH_ECDSA256"
+        set password ENC t22vm9XVbTh1/CeRul/x+7fdVTib+Gp+LwxKwxhh0M3dXrb+WwAe2Gndk+9COJZG7BMxf2Buu5xCg7eQ0K4AHD/el3s+4VTO4VO1j5e6jaWxGMHeDjIWNHDFjO06YBcAoYjRhgOkPJ7vVS80wIfzSFlKOUc2EmDxpopQ1avw1HYzl9EnmGBkxmEBNR5Lg85lhP4Jdw==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABDPqNbDY3
+0daipwNTKhSaTuAAAAEAAAAAEAAABoAAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlz
+dHAyNTYAAABBBIPAREDpPLuXDgsCcHU2QP0Aa8cNZsUA3d79Uq2J1uANIqV8itUr196n+7
+OqVoFa67dHMZ1KF5Gs2RO0LNvWNzQAAACgzw0zLvp3B4nDsB5WQ6QXirOLXfsAnW/DKHDL
+EEe4LsM++YWlioFt5UuhXk25KAAS+J3JkROppx70amqwfSz2n/cDga6TgtOMhay0ONuLE/
+Rtnp+Na+V+Yn3XAiGWWL98E7KeF0qYWJY3pDmDiMcmbvNt8t6j9OZPH6ULVBigYJncTtol
+U/EwdU5YE12JZUiSJGedgBjwoYBumKun1Kty5w==
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIPAREDpPLuXDgsCcHU2QP0Aa8cNZsUA3d79Uq2J1uANIqV8itUr196n+7OqVoFa67dHMZ1KF5Gs2RO0LNvWNzQ="
+        set source built-in
+    next
+    edit "Fortinet_SSH_ECDSA384"
+        set password ENC O97bVoFqb4wIbzCMp+A+ZTUuhDkzyMSzxwCf4+OTxVSpz0yrOnZY2j6WuGeNPSAySZwjSr6U0OZdWkA1PrNaeE3JdWGId8g7BUboHIPCoTt8zErilxrrWGFve2hOzT7hNNz1LsE2DKmgNa7tgdZzrP+58DyFXRKi7wUB18IaGWHxplQN4riksFxhojoGKgH3YuUD0Q==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABAMh5jwl0
+ePrCLNSuBYbK1GAAAAEAAAAAEAAACIAAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlz
+dHAzODQAAABhBBiIjsQqAR9USLpNdf0wjClMzpjclufIDwhJQ/aTY/Zey9QpqZaVXCSkTz
+UAmwiN/D8zx6vxhWIj7pmHcF9efC+0HYXpxM5cuL8FOnf6TdGcQ4FPkW6wTAgIHSF95DUz
+nQAAANC5bajOOkuhPed03Bv5blWjY6j1YYF4LygT6tUJzVaOo6FM75d63MKD6Yz6KKRFX1
+RgEWpR4j37gA0DpZQh5A4ZGQvyYcNsnZsC2Xp/abUYfr/VtJC7/fu4UsgZnCz3jcfPIOPa
+sHi6RTRMAeEcSsyBbC5+01y/LRyIPwfGe/svEmi/qPjyWHtc6u+5CaET+FfdFfKvUz2Cc/
+3R8DBs126ehlCm2HQR7aQw/PzItlcSgPJdsVeOUnqaT/HRE+5uIaQotpidAnmOp/fkyIbs
+X9Ie
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBiIjsQqAR9USLpNdf0wjClMzpjclufIDwhJQ/aTY/Zey9QpqZaVXCSkTzUAmwiN/D8zx6vxhWIj7pmHcF9efC+0HYXpxM5cuL8FOnf6TdGcQ4FPkW6wTAgIHSF95DUznQ=="
+        set source built-in
+    next
+    edit "Fortinet_SSH_ECDSA521"
+        set password ENC u1fh+TDLRdHBpW82G7yvxv0smlFHOhkZb3mFwXuKseTdwz9mCVHntfpgVDlmyQdNJgDlI69/xxRgZJJS67MlbYR4AWzFE0fhT8zAu5Hyfx3gW9fuVzO9gi2v+jgIbv/ugy4UnWp2u7bARlmB5SyzJSht4hvzgk06gScbT+e4lMBu+4Vv1GwDAv4aLXtbbudzHQEAvQ==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABAdQy+fa5
+ncf0Eitp2SnfJAAAAAEAAAAAEAAACsAAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlz
+dHA1MjEAAACFBAEltoL3baL+KrteNY9+sT2y9R4RJ+9V4sDsgaQYEEth/7pWPJ/YlVQoeC
+3B0LlXwEgbTefzYtQweNSfbV3AoecrSAAC56LMstB33wy+Wu+AE07dlQMu+qLy1JkCiNic
+IxSotAuSJrFjjq/q2wEbnGdUIv7OB5DK9kt8TsLgQdJGadmnxAAAAQCfmEMZeI3CV+Elbh
+ZLTefeofnn/g9bTtHMqEjZAwcF53y/2SrJmFYN3SuF3eu/H1A26JcQv72gdXKgWZ7eFhrX
+3qXSL/4/X5+7unKIC7vjO5aGr+RBF0Z5QuzpypYmO0r275N8iekzlwde5tTYzP4EyAa82+
+kwlRzIAfPzXro1Ggx/5hUVNx3uv0/dwiFmxLY/N8zfU+l74/rX5IB8FmCpvauczlubPQOt
+t2w5fK5dgeLQxhjK2fkmzLQzz35bdooTpdMDc87lPxzkhsf4BPLq375B8ILV0IpDINYOga
+WGxE0gm9q5LuJsyYhgV5j2qXzqSFDeMTiIdGEvS5iRiQQ6
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAEltoL3baL+KrteNY9+sT2y9R4RJ+9V4sDsgaQYEEth/7pWPJ/YlVQoeC3B0LlXwEgbTefzYtQweNSfbV3AoecrSAAC56LMstB33wy+Wu+AE07dlQMu+qLy1JkCiNicIxSotAuSJrFjjq/q2wEbnGdUIv7OB5DK9kt8TsLgQdJGadmnxA=="
+        set source built-in
+    next
+    edit "Fortinet_SSH_ED25519"
+        set password ENC +Bc2ez2ulCAy+X5o5OhBiRcdQbjlnhRCqnPq4U0RdD8+nnCqWiW4agkSk3W15EFSa632se/UxtfJqgc+/CdubtPBm1HhhcU1a/FEXsQX38xsxk+YQegYo5qlj9vPB8kxOklOEXYZYGiDGW883hWii/Os1QpFTk0y14p4sy90G4ZSDb6bmSC3hPozCatWVz3zj2SrwQ==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABA9OaEqiQ
+IpfjN4pVh+JIvyAAAAEAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIFTg+nYKVrq8U/ME
+2oYQ1XPY2reUmGDNMkuruTXQNYBlAAAAkAVOGlYctLXPLII/2wCIGvoa3oFPVW3XOj/OVB
+lFAZekefHbDgKOeTXDmYsxvXxfo0dcMSLlWgCeLDY1L5eYKjws0kfcZaCpChzaLIFNj3DS
+HJLHoMftPTpaKNIhO7L/B83VcjQPYFH9fq/nHvC/ephi/0BWl1w0YQtduvOYcZ79BmU69/
+nWlWjNvisKHrrMEg==
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFTg+nYKVrq8U/ME2oYQ1XPY2reUmGDNMkuruTXQNYBl"
+        set source built-in
+    next
+end
+config firewall ssh local-ca
+    edit "Fortinet_SSH_CA"
+        set password ENC xyYODETcKyJImINpbieIIJWtwrHD8TITSCfdcmj4YnPiAs7cRnimj5a/A7ha5sbIdLkenABlsOtMSYR45zBy676HBhMVNtA0uL9xGIjiikmzqWf42gpUhKeokBLIIoyYSsymH7sENYWuX2QWVmJ7+6VAquv7gZGQX0drUK0m/PIeIOqtnPP56DK5C2GsdqseJhH0uA==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABD+DVymsB
+GpPjvamnVF3kpBAAAAEAAAAAEAAAEXAAAAB3NzaC1yc2EAAAADAQABAAABAQCpizakxqit
+i2NMdj4a8kwJyJXU10SgxlCV6W0AWOGKN3bW+Le9Q/dRN8Urn9loGrRQZQntJVKPpo0d/A
+Hgwe4LuEen2cvV5mug2Ag/I6/P2gZGB4wZgITCCykg41je9SVap3ITYCHjRP/WY4EOI9W/
+tvICq/EULsl7s5J+YaD6evUiCC1UxwmS+EsBetNcfdsImZnkcFlwACmaUBQefTNDtRPnzE
+7UAOl2CncR9983b2z+72YCbwTrCnVU+1y7PMS6yk7ZicpYxCpXVCxWaBs6u75wzaVFRsqM
+tFPr7zIrySsDzaSWtjbtVyCn33MUN5kX7UoPZPXycXSOIVMQBQT1AAADwBBfCOCR0cj3S7
+zamtSsswnh5UolLxgzKmn+x/nah4WdnSzhWaDVlrisla8CLAStnlKUC5aq1jAHvSZHXIph
+nv37KNSsfz59VckhzN/m/RNN449wmWooufN0ZzwsBAttX3TdiLsZeJI1/gXNYOIDW89HNz
+xSSN5eAZkjTazx8/GT9xArOP892HuwmTT9GTutZOjLa+P+pGYKxGw8s61syIouS8DXpvsh
+6j0rY0nYVGXLKPTT6u9lX29ns6qPhAq5TN6LVpzmXv5ola5vjcXLZvOIROv+sIAg8OvGxC
+lFRUSmJmb0e/rnz+0fDeFqDI4hCRKKj/PFvFdeX3vXsOsywhNTPmDFaP7TQz0V8M7OS5pP
+207aOFr3Qwoi3+hloNquWKUPPA0zruLR7W8nr/ja1RO4qohFqMLHaa9P2TG9sKXlKaBAqE
+m/BYjGG031lM65VSYmAYpdDo4nBQ3UC/CYds/fNI0K6xWHjbg5FmeytsULFymX0w2PEDUq
+rOsElHLJZC+fo/JVrEFjtPUZ6CN1jKNShi9PWm8v+IhKJopG4vCfob/QnBSMH0gUQBqQFj
+D2Q1TD+prDh0X5hkJgjthRW/sB7PsrpN7cfYDdADaKs8HSlBFzNqMK9tkgArmsRK2v5VjF
+anpQt81fBAXFSzxKDSzQHx0fY7oUftf/Dfi/g75et6GHVoIs7iA6kDe1BKrflUWMeJGgkW
+t3x1JDQclIMD399Qitq8pXpO4cAglV1ORm7q6Xvr7UO9Zi2frjaSvVb+6NWosakGHPRNBB
+Ut05F0VhRfoDO+gL7VPAY+4mrM11lGc1oSEo+bqSDNlncCgErtlqGutm8ucHbP/Cd+zEVU
+a8VVczc9HC8KtiZa/2IrjvaB6Oaekhlv5BLLmlx6WbXOsFIYULir+PLO/ySVI0CQg59RGQ
+jHw0w6s73Ry8fkGJzmKb+cGq6ly0wel/EWXrzSCS4iLO3Q1lk7rz7k8olV/UkADAop+M+7
+377GfryQIGiqCNlRiu74v2kTR6wZpejnYQFZS6cmRfk9UsIiLpQC1HiFJKewJFXAYheJJu
+ftdR7U/cCPehM7lwO+hZWYaF6zMCFB5I4pbwlhPIxodyZqii/GGZ6tV6zdPUNBQ+4LLBKf
+FEf11wTU6mAWJkZyRQWNc8Ew6h17EelRT6B1DNguoyC8V4S9AEEAf7phoGbgPPTtwx07w2
+QO85Gfgfr6E14FZzKWyjDwuWvs5UtB4FV3B0E/ohcHWLTOUMv8SfIQ9uTXZgTZ58IkxXEf
+LCtQ5nwQ==
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCpizakxqiti2NMdj4a8kwJyJXU10SgxlCV6W0AWOGKN3bW+Le9Q/dRN8Urn9loGrRQZQntJVKPpo0d/AHgwe4LuEen2cvV5mug2Ag/I6/P2gZGB4wZgITCCykg41je9SVap3ITYCHjRP/WY4EOI9W/tvICq/EULsl7s5J+YaD6evUiCC1UxwmS+EsBetNcfdsImZnkcFlwACmaUBQefTNDtRPnzE7UAOl2CncR9983b2z+72YCbwTrCnVU+1y7PMS6yk7ZicpYxCpXVCxWaBs6u75wzaVFRsqMtFPr7zIrySsDzaSWtjbtVyCn33MUN5kX7UoPZPXycXSOIVMQBQT1"
+        set source built-in
+    next
+    edit "Fortinet_SSH_CA_Untrusted"
+        set password ENC MUN5+RAvsuo7RSz/V/UnGlA5Z6c5zUJ0x23IWdD5uKmPVlrn6I7smOqPVvTAYo+ePmtqRDtEF4sXrZhLOGxuSz24Dywe3OhtRB2fEN8X+Jiw3FkZiOyC8l0b6yO8Q3nUk5KLL1SOQZewioisEfMuByBd9dAhhJ9C0nyb9I4JxdciffZ4EAUcCqZ5Fzt8CC/cqf6+7g==
+        set private-key "-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCftWyijK
+HBPGv+RSCcvBltAAAAEAAAAAEAAAEXAAAAB3NzaC1yc2EAAAADAQABAAABAQDA5M3ZW1AN
+jLoFgl5z/pcmknuVm10Hr921W0kk2Qc3nRZfzH5iigIXKCilSUWU9B17fLjKsP4Yuk8kVY
+EtO+rpwylL7M+e+oCjKH0L+Vkc81b7zL0orcPcTWmb8R5TXemBrbmvCqBZGtjiZAYLzBb6
+ZsVf+AqumMT4AhSmEIVR/Jub3m4krqeeeQNSysGnvgs/EIX5I7KDV5WBrQEfGyiUlM/VjS
+N3vGClYU3iXVyS8HJyRSLTjitwrgqGd/RqYCURpRWSMtZiQEU//ddNCzUuAHf9bjvGOInA
+WDibi/AfoajqYrOkjR7ByJgb9Bwu/w69KCK7wGiMksla3vOnQfoNAAADwM6iJMp8pRpRWi
+wO7X/9LezU/Cm7PYYK86zanIcWJdtCPVI41A7A5LloP8oWiBIDPdJOjz7jKeIESDAShXHJ
+IDc65LqF+imcODTHUp5t5+z3YC0wG8D1uAjVWPb5XfCd1ykWbCs3xzvVRzbRDUHrAmcgkK
+s41babJwLE1qMKUpgvrbIfCisRcMTWEybs+RbKCp0DTqHS/Ts7ZUJNHimZTkU2wWIFTZ/c
+20mmymzaeqkrxy0jOnGLE4rxh+ILFU86jnCAkpZ+KuSonbFzmAEHKmg2Ggk5xOqIor7O8Q
+Bmo4+jfBcV9PfmGgA72WyDexKdTpdLu5WW/5tA8wSsqi+03aPs9PrHpG6cGpw6mDRnIf1D
+jxc01ve8sUkM/2mxRaHXHyxHDrcvqK0SWqdbt+fPKntp2f4S9Qeq8Me3fcp3ld3Xn3l91I
+NR3f7TSTBbs6uJgZO+LTq0ktZhXe7vcMy3AYaG8Q3zz/rRCpo61hG8Sg115/Bff5i2EE0f
+UfZSoz83cJ/Hwy4TP+vlEUVOjO9hRNxwMyl1zXekAoiuweHFETIXTf2fH0r1lV5pJ0zyM8
+0+CQa2bG+awL39cosDaStEzyqUGf7qp8dmFrLafxBAI6rZ+v0Ea6N6VyYDSTeH3eYgL72k
+UGMWizCCQCaqJuy5QJZViPgWah5tg5V0X5kOk9v+hO51JO1zhRMbNH9KqOZil0T/2LwlWe
+er4zVTBHpbH/08U7xxsMjksPtldd0irp05l3bZpY3zrbN/scRVdhU3KgzHyTrXCDJd+3sE
+7ovDGgo/q5Aw5QKNVT8873MNzw9ETx6MhAmQp2CKDHCz/6x0BYdg3YMze5mO0OWEyLJM7/
+wCvTPTXXpQ8AWVCvQ0LgSPjbgJdI/AwmAZyuY1jBr6k9aJm0nRdWroUeSYBcQepBZR3NTR
+gk4LsCk+M9ck+t2RDi6G6Tvh8iAfZLf2obPn9+ucK5iyrauZvGSNG2OecyeXYL4DKGa00Z
+BoNF/s8HRL9refWvEyHfH1rsiB2MqB5yiTq/MDHBoBxJJZtkwEHK5feL0MJ6Pb6DMfKL9T
+hRclUHhOEPiSYStFUQyD6CqNqnN7fP5tTzn1a36VtcnQm63noPtC5nwe0rGh+3dQTcUobD
+ZrpxJxPh7KAZauB7SjWO8mlxZ+/itI76HG1Unn6udlbTH9N0YjxJGY5Z8XCw+ZMiv+/ZBQ
+hmpX0xhs3xSjQRyxk/4avacFO7thSR73QlkNPzpLrUzmSrQqo+E7Rvw1rmlemw2YO8tPEQ
+4/4KQrDw==
+-----END OPENSSH PRIVATE KEY-----
+"
+        set public-key "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDA5M3ZW1ANjLoFgl5z/pcmknuVm10Hr921W0kk2Qc3nRZfzH5iigIXKCilSUWU9B17fLjKsP4Yuk8kVYEtO+rpwylL7M+e+oCjKH0L+Vkc81b7zL0orcPcTWmb8R5TXemBrbmvCqBZGtjiZAYLzBb6ZsVf+AqumMT4AhSmEIVR/Jub3m4krqeeeQNSysGnvgs/EIX5I7KDV5WBrQEfGyiUlM/VjSN3vGClYU3iXVyS8HJyRSLTjitwrgqGd/RqYCURpRWSMtZiQEU//ddNCzUuAHf9bjvGOInAWDibi/AfoajqYrOkjR7ByJgb9Bwu/w69KCK7wGiMksla3vOnQfoN"
+        set source built-in
+    next
+end
+config firewall ssh setting
+    set caname "Fortinet_SSH_CA"
+    set untrusted-caname "Fortinet_SSH_CA_Untrusted"
+    set hostkey-rsa2048 "Fortinet_SSH_RSA2048"
+    set hostkey-dsa1024 "Fortinet_SSH_DSA1024"
+    set hostkey-ecdsa256 "Fortinet_SSH_ECDSA256"
+    set hostkey-ecdsa384 "Fortinet_SSH_ECDSA384"
+    set hostkey-ecdsa521 "Fortinet_SSH_ECDSA521"
+    set hostkey-ed25519 "Fortinet_SSH_ED25519"
+end
+config switch-controller security-policy 802-1X
+    edit "802-1X-policy-default"
+        set user-group "SSO_Guest_Users"
+        set mac-auth-bypass disable
+        set open-auth disable
+        set eap-passthru enable
+        set guest-vlan disable
+        set auth-fail-vlan disable
+        set radius-timeout-overwrite disable
+    next
+end
+config switch-controller lldp-profile
+    edit "default"
+        set med-tlvs inventory-management network-policy
+        set auto-isl disable
+        config med-network-policy
+            edit "voice"
+            next
+            edit "voice-signaling"
+            next
+            edit "guest-voice"
+            next
+            edit "guest-voice-signaling"
+            next
+            edit "softphone-voice"
+            next
+            edit "video-conferencing"
+            next
+            edit "streaming-video"
+            next
+            edit "video-signaling"
+            next
+        end
+    next
+    edit "default-auto-isl"
+    next
+end
+config switch-controller qos dot1p-map
+    edit "voice-dot1p"
+        set priority-0 queue-4
+        set priority-1 queue-4
+        set priority-2 queue-3
+        set priority-3 queue-2
+        set priority-4 queue-3
+        set priority-5 queue-1
+        set priority-6 queue-2
+        set priority-7 queue-2
+    next
+end
+config switch-controller qos ip-dscp-map
+    edit "voice-dscp"
+        config map
+            edit "1"
+                set cos-queue 1
+                set value 46
+            next
+            edit "2"
+                set cos-queue 2
+                set value 24,26,48,56
+            next
+            edit "5"
+                set cos-queue 3
+                set value 34
+            next
+        end
+    next
+end
+config switch-controller qos queue-policy
+    edit "default"
+        set schedule round-robin
+        config cos-queue
+            edit "queue-0"
+            next
+            edit "queue-1"
+            next
+            edit "queue-2"
+            next
+            edit "queue-3"
+            next
+            edit "queue-4"
+            next
+            edit "queue-5"
+            next
+            edit "queue-6"
+            next
+            edit "queue-7"
+            next
+        end
+    next
+    edit "voice-egress"
+        set schedule weighted
+        config cos-queue
+            edit "queue-0"
+            next
+            edit "queue-1"
+                set weight 0
+            next
+            edit "queue-2"
+                set weight 6
+            next
+            edit "queue-3"
+                set weight 37
+            next
+            edit "queue-4"
+                set weight 12
+            next
+            edit "queue-5"
+            next
+            edit "queue-6"
+            next
+            edit "queue-7"
+            next
+        end
+    next
+end
+config switch-controller qos qos-policy
+    edit "default"
+    next
+    edit "voice-qos"
+        set trust-dot1p-map "voice-dot1p"
+        set trust-ip-dscp-map "voice-dscp"
+        set queue-policy "voice-egress"
+    next
+end
+config switch-controller switch-profile
+    edit "default"
+    next
+end
+config endpoint-control profile
+    edit "default"
+        config forticlient-winmac-settings
+        end
+        config forticlient-android-settings
+        end
+        config forticlient-ios-settings
+        end
+    next
+end
+config wireless-controller wids-profile
+    edit "default"
+        set comment "Default WIDS profile."
+        set ap-scan enable
+        set wireless-bridge enable
+        set deauth-broadcast enable
+        set null-ssid-probe-resp enable
+        set long-duration-attack enable
+        set invalid-mac-oui enable
+        set weak-wep-iv enable
+        set auth-frame-flood enable
+        set assoc-frame-flood enable
+        set spoofed-deauth enable
+        set asleap-attack enable
+        set eapol-start-flood enable
+        set eapol-logoff-flood enable
+        set eapol-succ-flood enable
+        set eapol-fail-flood enable
+        set eapol-pre-succ-flood enable
+        set eapol-pre-fail-flood enable
+    next
+    edit "default-wids-apscan-enabled"
+        set ap-scan enable
+    next
+end
+config wireless-controller wtp-profile
+    edit "FAPU323EV-default"
+        config platform
+            set type U323EV
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU321EV-default"
+        config platform
+            set type U321EV
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU24JEV-default"
+        config platform
+            set type U24JEV
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU223EV-default"
+        config platform
+            set type U223EV
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU221EV-default"
+        config platform
+            set type U221EV
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU423E-default"
+        config platform
+            set type U423E
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU422EV-default"
+        config platform
+            set type U422EV
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPU421E-default"
+        config platform
+            set type U421E
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS223E-default"
+        config platform
+            set type S223E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS221E-default"
+        config platform
+            set type S221E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP224E-default"
+        config platform
+            set type 224E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP223E-default"
+        config platform
+            set type 223E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP222E-default"
+        config platform
+            set type 222E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP221E-default"
+        config platform
+            set type 221E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP423E-default"
+        config platform
+            set type 423E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP421E-default"
+        config platform
+            set type 421E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS423E-default"
+        config platform
+            set type S423E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS422E-default"
+        config platform
+            set type S422E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS421E-default"
+        config platform
+            set type S421E
+        end
+        set handoff-sta-thresh 55
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS323CR-default"
+        config platform
+            set type S323CR
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS322CR-default"
+        config platform
+            set type S322CR
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS321CR-default"
+        config platform
+            set type S321CR
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS313C-default"
+        config platform
+            set type S313C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11ac
+        end
+    next
+    edit "FAPS311C-default"
+        config platform
+            set type S311C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11ac
+        end
+    next
+    edit "FAPS323C-default"
+        config platform
+            set type S323C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS322C-default"
+        config platform
+            set type S322C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAPS321C-default"
+        config platform
+            set type S321C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP321C-default"
+        config platform
+            set type 321C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP223C-default"
+        config platform
+            set type 223C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP112D-default"
+        config platform
+            set type 112D
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP24D-default"
+        config platform
+            set type 24D
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP21D-default"
+        config platform
+            set type 21D
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FK214B-default"
+        config platform
+            set type 214B
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP224D-default"
+        config platform
+            set type 224D
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n-5G
+        end
+        config radio-2
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP222C-default"
+        config platform
+            set type 222C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP25D-default"
+        config platform
+            set type 25D
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP221C-default"
+        config platform
+            set type 221C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP320C-default"
+        config platform
+            set type 320C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11ac
+        end
+    next
+    edit "FAP28C-default"
+        config platform
+            set type 28C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP223B-default"
+        config platform
+            set type 223B
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n-5G
+        end
+        config radio-2
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP14C-default"
+        config platform
+            set type 14C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP11C-default"
+        config platform
+            set type 11C
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP320B-default"
+        config platform
+            set type 320B
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n-5G
+        end
+        config radio-2
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP112B-default"
+        config platform
+            set type 112B
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP222B-default"
+        config platform
+            set type 222B
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+        config radio-2
+            set band 802.11n-5G
+        end
+    next
+    edit "FAP210B-default"
+        config platform
+            set type 210B
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+    edit "FAP220B-default"
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n-5G
+        end
+        config radio-2
+            set band 802.11n,g-only
+        end
+    next
+    edit "AP-11N-default"
+        config platform
+            set type AP-11N
+        end
+        set handoff-sta-thresh 30
+        config radio-1
+            set band 802.11n,g-only
+        end
+    next
+end
+config wireless-controller utm-profile
+    edit "wifi-default"
+        set comment "Default configuration for offloading WiFi traffic."
+        set ips-sensor "wifi-default"
+        set application-list "wifi-default"
+        set antivirus-profile "wifi-default"
+        set webfilter-profile "wifi-default"
+    next
+end
+config log memory setting
+    set status enable
+end
+config log null-device setting
+    set status disable
+end
+config router rip
+    config redistribute "connected"
+    end
+    config redistribute "static"
+    end
+    config redistribute "ospf"
+    end
+    config redistribute "bgp"
+    end
+    config redistribute "isis"
+    end
+end
+config router ripng
+    config redistribute "connected"
+    end
+    config redistribute "static"
+    end
+    config redistribute "ospf"
+    end
+    config redistribute "bgp"
+    end
+    config redistribute "isis"
+    end
+end
+config router static
+    edit 1
+        set gateway 192.168.30.1
+        set device "wan"
+    next
+end
+config router ospf
+    config redistribute "connected"
+    end
+    config redistribute "static"
+    end
+    config redistribute "rip"
+    end
+    config redistribute "bgp"
+    end
+    config redistribute "isis"
+    end
+end
+config router ospf6
+    config redistribute "connected"
+    end
+    config redistribute "static"
+    end
+    config redistribute "rip"
+    end
+    config redistribute "bgp"
+    end
+    config redistribute "isis"
+    end
+end
+config router bgp
+    config redistribute "connected"
+    end
+    config redistribute "rip"
+    end
+    config redistribute "ospf"
+    end
+    config redistribute "static"
+    end
+    config redistribute "isis"
+    end
+    config redistribute6 "connected"
+    end
+    config redistribute6 "rip"
+    end
+    config redistribute6 "ospf"
+    end
+    config redistribute6 "static"
+    end
+    config redistribute6 "isis"
+    end
+end
+config router isis
+    config redistribute "connected"
+    end
+    config redistribute "rip"
+    end
+    config redistribute "ospf"
+    end
+    config redistribute "bgp"
+    end
+    config redistribute "static"
+    end
+    config redistribute6 "connected"
+    end
+    config redistribute6 "rip"
+    end
+    config redistribute6 "ospf"
+    end
+    config redistribute6 "bgp"
+    end
+    config redistribute6 "static"
+    end
+end
+config router multicast
+end
